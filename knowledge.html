@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>কৃষি জ্ঞানভাণ্ডার ও জিজ্ঞাসা — কৃষি ফান্ড (KRISHI FUND)</title>
+    <meta
+      name="description"
+      content="DAE ও BARC তথ্যসূত্র ভিত্তিক ৩১টি ফসল ও খামার চাষাবাদ গাইড, সমন্বিত বালাই ব্যবস্থাপনা (IPM), মৌসুমি পরামর্শ ও জিজ্ঞাসা।"
+    />
+    <meta name="theme-color" content="#065F46" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a href="#top" class="kf-skip-link">মূল বিষয়বস্তুতে যান</a>
+
+    <div id="app-navbar"></div>
+
+    <main id="top" class="kf-main">
+      <section id="krishi-gyanvandar" class="kf-section kf-page-hero">
+        <div class="kf-container">
+          <div class="kf-section__header-row kf-marketplace-header">
+            <div class="kf-section__header kf-section__header--flush">
+              <p class="kf-card__eyebrow">বাংলাদেশ কৃষি তথ্য ও গবেষণা নির্দেশিকা</p>
+              <h1 class="kf-section__title">কৃষি জ্ঞানভাণ্ডার</h1>
+              <p class="kf-section__subtitle">
+                ডিএই (DAE), বিএআরসি (BARC), হর্টিকালচার উইং ও এআইএস (AIS)-এর অনুমোদিত তথ্যসূত্রের
+                আলোকে ২৫টি ফসল ও ৬টি সমন্বিত খামার ব্যবস্থাপনার পূর্ণাঙ্গ চাষাবাদ গাইড, রোগ-বালাই
+                ব্যবস্থাপনা এবং মৌসুমি পরামর্শ।
+              </p>
+            </div>
+            <p id="knowledge-count" class="kf-projects-count">মোট ৩১টি নির্দেশিকা প্রদর্শিত হচ্ছে</p>
+          </div>
+
+          <div class="kf-marketplace-toolbar" aria-label="কৃষি জ্ঞানভাণ্ডার অনুসন্ধান ও বিভাগ">
+            <div class="kf-marketplace-toolbar__top">
+              <div class="kf-search-box">
+                <label for="knowledge-search" class="kf-sr-only">ফসল বা খামার বিষয় খুঁজুন</label>
+                <svg class="kf-search-box__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="knowledge-search"
+                  class="kf-input kf-search-box__input"
+                  placeholder="ফসল বা বিষয় খুঁজুন (যেমন: ধান, আলু, টমেটো, মৎস্য, মৌমাছি)..."
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="knowledge-search-clear"
+                  class="kf-search-box__clear"
+                  aria-label="জ্ঞানভাণ্ডার অনুসন্ধান মুছুন"
+                  hidden
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="knowledge-group-tabs"
+              class="kf-segmented kf-marketplace-categories"
+              role="group"
+              aria-label="জ্ঞানভাণ্ডার বিভাগ ফিল্টার"
+            ></div>
+          </div>
+
+          <div id="knowledge-grid" class="kf-grid kf-grid--3"></div>
+
+          <div id="knowledge-empty" class="kf-empty-state" role="status" hidden>
+            <h2 class="kf-empty-state__title">কোনো কৃষি নির্দেশিকা পাওয়া যায়নি</h2>
+            <p class="kf-empty-state__text">
+              আপনার অনুসন্ধানকৃত বিষয়ের সাথে মিলে এমন কোনো গাইড এই মুহূর্তে তালিকায় নেই।
+            </p>
+            <button type="button" id="knowledge-reset-btn" class="kf-btn kf-btn--outline">
+              সব গাইড দেখুন
+            </button>
+          </div>
+
+          <!-- Disease & Pest Management (Safe IPM) -->
+          <div class="kf-subsection">
+            <div class="kf-section__header">
+              <p class="kf-card__eyebrow">সমন্বিত বালাই ব্যবস্থাপনা (IPM)</p>
+              <h2 class="kf-subsection__title">প্রধান রোগ ও পোকামাকড় সতর্কতা লাইব্রেরি</h2>
+              <p class="kf-section__subtitle">
+                লক্ষণ শনাক্তকরণ, প্রতিরোধমূলক কৌশল এবং জৈব/যান্ত্রিক দমন ব্যবস্থা—রাসায়নিক
+                প্রয়োগে সর্বদা উপজেলা কৃষি অফিসের (SAAO) পরামর্শ অনুসরণ করুন।
+              </p>
+            </div>
+            <div id="diseases-grid" class="kf-grid kf-grid--3"></div>
+          </div>
+
+          <!-- Farming Tips & Seasonal Care -->
+          <div class="kf-subsection">
+            <div class="kf-section__header">
+              <p class="kf-card__eyebrow">মৌসুমি করণীয় ও টিপস</p>
+              <h2 class="kf-subsection__title">মাঠ পর্যায়ের কার্যকর কৃষি পরামর্শ</h2>
+            </div>
+            <div id="farming-tips-grid" class="kf-grid kf-grid--2"></div>
+          </div>
+
+          <!-- Official Sources & Attribution Registry -->
+          <div id="official-sources" class="kf-subsection">
+            <div class="kf-section__header">
+              <p class="kf-card__eyebrow">সরকারি তথ্যসূত্র ও স্বচ্ছতা</p>
+              <h2 class="kf-subsection__title">সরকারি কৃষি প্রতিষ্ঠান ও প্রকাশনা রেজিস্ট্রি</h2>
+            </div>
+            <div id="official-sources-notice" class="kf-tracking-demo-note" role="note"></div>
+            <div id="official-sources-grid" class="kf-grid kf-grid--3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="kf-section kf-section--subtle">
+        <div class="kf-container kf-container--narrow">
+          <div class="kf-section__header kf-section__header--centered">
+            <p class="kf-card__eyebrow">সাধারণ জিজ্ঞাসা</p>
+            <h2 class="kf-section__title">প্রায়শই জিজ্ঞাসিত প্রশ্নাবলি</h2>
+            <p class="kf-section__subtitle">
+              কৃষি ফান্ডে বিনিয়োগ, ঝুঁকি ব্যবস্থাপনা এবং কৃষক নিবন্ধন সংক্রান্ত গুরুত্বপূর্ণ তথ্য।
+            </p>
+          </div>
+
+          <div class="kf-faq-list">
+            <div class="kf-faq-item is-open">
+              <button type="button" class="kf-faq-item__trigger" data-faq-trigger aria-expanded="true" aria-controls="faq-panel-1">
+                <span>সর্বনিম্ন কত টাকা থেকে কৃষি ফান্ডে বিনিয়োগ করা যায়?</span>
+                <span class="kf-faq-item__icon" aria-hidden="true">+</span>
+              </button>
+              <div id="faq-panel-1" class="kf-faq-item__panel" data-faq-panel>
+                <p>
+                  প্রকল্প ভেদে সর্বনিম্ন ৳ ৫,০০০ থেকে ৳ ১০,০০০ ইউনিটে বিনিয়োগ শুরু করা যায়। আপনি
+                  চাইলে একাধিক কৃষি প্রকল্পে ভাগ করে বিনিয়োগ করে ঝুঁকি কমাতে পারেন।
+                </p>
+              </div>
+            </div>
+            <div class="kf-faq-item">
+              <button type="button" class="kf-faq-item__trigger" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-2">
+                <span>প্রাকৃতিক দুর্যোগে ফসলের ক্ষতি হলে বিনিয়োগের নিরাপত্তা কী?</span>
+                <span class="kf-faq-item__icon" aria-hidden="true">+</span>
+              </button>
+              <div id="faq-panel-2" class="kf-faq-item__panel" data-faq-panel hidden>
+                <p>
+                  আমাদের সব তালিকাভুক্ত প্রকল্পে আবহাওয়া-ভিত্তিক শস্য বীমা এবং একটি রিজার্ভ ঝুঁকি
+                  সুরক্ষা তহবিল যুক্ত থাকে।
+                </p>
+              </div>
+            </div>
+            <div class="kf-faq-item">
+              <button type="button" class="kf-faq-item__trigger" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-3">
+                <span>বিনিয়োগের মেয়াদ কতদিন এবং মুনাফা কীভাবে উত্তোলন করা যায়?</span>
+                <span class="kf-faq-item__icon" aria-hidden="true">+</span>
+              </button>
+              <div id="faq-panel-3" class="kf-faq-item__panel" data-faq-panel hidden>
+                <p>
+                  সাধারণত প্রকল্পের মেয়াদ ৫ থেকে ৮ মাস। মেয়াদ শেষে ফসল বিক্রির ৭ কর্মদিবসের মধ্যে
+                  মূলধন ও অর্জিত মুনাফা সরাসরি ব্যাংক বা এমএফএস-এ পাঠিয়ে দেওয়া হয়।
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <!-- Krishi Gyanvandar 19-Field Reader Modal -->
+    <div id="knowledge-modal" class="kf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="knowledge-modal-title" hidden>
+      <div class="kf-modal kf-modal--wide kf-modal--reader">
+        <div class="kf-modal__header">
+          <div>
+            <div class="kf-details-modal__top-meta">
+              <p id="km-meta" class="kf-card__eyebrow"></p>
+              <span aria-hidden="true">·</span>
+              <span id="km-provenance" class="kf-provenance-label"></span>
+            </div>
+            <h2 id="knowledge-modal-title" class="kf-modal__title"></h2>
+            <p id="km-english-label" class="kf-modal-updated"></p>
+          </div>
+          <button type="button" class="kf-btn kf-btn--ghost kf-btn--icon" data-close-knowledge-modal aria-label="কৃষি গাইড বন্ধ করুন">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="kf-details-modal__body">
+          <div class="kf-media-frame kf-details-modal__media">
+            <img id="km-image" alt="" class="kf-media-frame__img" width="1200" height="896" decoding="async" referrerpolicy="no-referrer" hidden />
+          </div>
+          <p id="km-intro" class="kf-details-modal__summary"></p>
+          <div id="km-sections" class="kf-knowledge-sections-grid"></div>
+          <div class="kf-details-info-block">
+            <p class="kf-details-info-block__label">চাষাবাদ ও ব্যবস্থাপনার ভিজ্যুয়াল টাইমলাইন</p>
+            <ol id="km-timeline" class="kf-visual-timeline"></ol>
+          </div>
+          <div class="kf-details-info-block">
+            <p class="kf-details-info-block__label">সম্পর্কিত রোগ ও পোকামাকড় ব্যবস্থাপনা (IPM)</p>
+            <div id="km-diseases" class="kf-modal-timeline"></div>
+          </div>
+          <div class="kf-details-info-block">
+            <p class="kf-details-info-block__label">সরকারি ও গবেষণামূলক তথ্যসূত্র</p>
+            <ul id="km-sources" class="kf-source-ref-list"></ul>
+          </div>
+        </div>
+        <div class="kf-form__actions kf-details-modal__footer">
+          <button type="button" class="kf-btn kf-btn--outline" data-close-knowledge-modal>বন্ধ করুন</button>
+          <button type="button" id="km-explore-projects-btn" class="kf-btn kf-btn--primary">সংশ্লিষ্ট প্রকল্পসমূহ দেখুন</button>
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="back-to-top-btn"
+      class="kf-back-to-top"
+      aria-label="পৃষ্ঠার উপরে ফিরে যান"
+      title="উপরে ফিরে যান"
+      hidden
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <div id="toast-region" class="kf-toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/pages/knowledge.js"></script>
+  </body>
+</html>

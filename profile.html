@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>প্রোফাইল ও সেটিংস — কৃষি ফান্ড (KRISHI FUND)</title>
+    <meta
+      name="description"
+      content="আপনার সংরক্ষিত অবস্থান (krishi:location), ভাষা, ডার্ক/লাইট থিম এবং আবহাওয়া সতর্কতা বিজ্ঞপ্তি সেটিংস।"
+    />
+    <meta name="theme-color" content="#065F46" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a href="#top" class="kf-skip-link">মূল বিষয়বস্তুতে যান</a>
+
+    <div id="app-navbar"></div>
+
+    <main id="top" class="kf-main">
+      <section class="kf-section kf-page-hero">
+        <div class="kf-container">
+          <div class="kf-section__header">
+            <p class="kf-card__eyebrow">ব্যক্তিগত পছন্দ ও সংরক্ষিত তথ্য</p>
+            <h1 class="kf-section__title">প্রোফাইল, সংরক্ষিত অবস্থান ও সেটিংস</h1>
+            <p class="kf-section__subtitle">
+              এখানে সংরক্ষিত অবস্থানটি ড্যাশবোর্ড, আবহাওয়া ও সতর্কতা—সকল পৃষ্ঠায় স্বয়ংক্রিয়ভাবে
+              ব্যবহৃত হয়।
+            </p>
+          </div>
+
+          <div id="profile-auth-banner" class="kf-card kf-profile-auth-banner"></div>
+
+          <div class="kf-profile-grid">
+            <!-- Saved Location & Cascading Picker -->
+            <div class="kf-card kf-profile-card">
+              <div class="kf-dash-card__head">
+                <div>
+                  <p class="kf-card__eyebrow">অবস্থান সিঙ্ক (krishi:location)</p>
+                  <h2 class="kf-card__title">আপনার সংরক্ষিত কৃষি অঞ্চল</h2>
+                </div>
+                <button type="button" id="profile-clear-loc-btn" class="kf-btn kf-btn--outline kf-btn--sm">
+                  অবস্থান মুছুন
+                </button>
+              </div>
+              <div id="profile-saved-location" class="kf-profile-loc-box"></div>
+              <div id="location-picker" style="margin-top: 1rem;"></div>
+            </div>
+
+            <!-- Profile Details, Language, Theme & Notifications -->
+            <div class="kf-card kf-profile-card">
+              <p class="kf-card__eyebrow">অ্যাকাউন্ট ও পছন্দসমূহ</p>
+              <h2 class="kf-card__title">ব্যবহারকারীর তথ্য ও বিজ্ঞপ্তি সেটিংস</h2>
+
+              <form id="profile-form" class="kf-form" novalidate style="margin-top: 1rem;">
+                <div class="kf-form__group">
+                  <label for="profile-name" class="kf-form__label">পূর্ণ নাম</label>
+                  <input
+                    type="text"
+                    id="profile-name"
+                    class="kf-input"
+                    placeholder="যেমন: মো. শফিকুল ইসলাম"
+                    required
+                  />
+                </div>
+
+                <div class="kf-form__group">
+                  <label for="profile-phone" class="kf-form__label">মোবাইল নম্বর (ঐচ্ছিক)</label>
+                  <input
+                    type="tel"
+                    id="profile-phone"
+                    class="kf-input"
+                    placeholder="01712345678"
+                  />
+                </div>
+
+                <div class="kf-tool-grid-2">
+                  <div class="kf-form__group">
+                    <label for="profile-role" class="kf-form__label">ভূমিকা</label>
+                    <select id="profile-role" class="kf-input">
+                      <option value="farmer">কৃষক / উদ্যোক্তা</option>
+                      <option value="investor">বিনিয়োগকারী</option>
+                      <option value="partner">কৃষি সরবরাহকারী</option>
+                    </select>
+                  </div>
+
+                  <div class="kf-form__group">
+                    <label for="profile-crop" class="kf-form__label">প্রধান ফসল</label>
+                    <select id="profile-crop" class="kf-input">
+                      <option value="rice">ধান (বোরো / আমন)</option>
+                      <option value="vegetables">শাকসবজি ও আলু</option>
+                      <option value="wheat-maize">গম ও ভুট্টা</option>
+                      <option value="fruits">আম ও ফলবাগান</option>
+                      <option value="fisheries">মৎস্য ও পুকুর</option>
+                    </select>
+                  </div>
+
+                  <div class="kf-form__group">
+                    <label for="profile-lang" class="kf-form__label">পছন্দের ভাষা</label>
+                    <select id="profile-lang" class="kf-input">
+                      <option value="bn">বাংলা (Bangla-First)</option>
+                      <option value="en">English (Secondary labels)</option>
+                    </select>
+                  </div>
+
+                  <div class="kf-form__group">
+                    <label for="profile-theme" class="kf-form__label">ডিসপ্লে থিম</label>
+                    <select id="profile-theme" class="kf-input">
+                      <option value="light">লাইট মোড (Light)</option>
+                      <option value="dark">ডার্ক মোড (Dark)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="kf-profile-notify-box">
+                  <div>
+                    <p class="kf-form__label">আবহাওয়া সতর্কতা বিজ্ঞপ্তি</p>
+                    <p id="profile-notify-status" class="kf-card__text"></p>
+                  </div>
+                  <button type="button" id="profile-notify-btn" class="kf-btn kf-btn--outline kf-btn--sm">
+                    সতর্কতা বিজ্ঞপ্তি চালু করুন
+                  </button>
+                </div>
+
+                <p id="profile-form-status" class="kf-success-box__text" hidden></p>
+
+                <button type="submit" class="kf-btn kf-btn--primary">সেটিংস সংরক্ষণ করুন</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <button
+      type="button"
+      id="back-to-top-btn"
+      class="kf-back-to-top"
+      aria-label="পৃষ্ঠার উপরে ফিরে যান"
+      title="উপরে ফিরে যান"
+      hidden
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <div id="toast-region" class="kf-toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/pages/profile.js"></script>
+  </body>
+</html>

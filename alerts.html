@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>কৃষি সতর্কতা — কৃষি ফান্ড (KRISHI FUND)</title>
+    <meta
+      name="description"
+      content="Open-Meteo পূর্বাভাসভিত্তিক নির্ধারিত সীমা-ভিত্তিক কৃষি সতর্কতা, তীব্রতা ব্যাজ ও থ্রেশহোল্ড নিয়মাবলি।"
+    />
+    <meta property="og:title" content="কৃষি সতর্কতা — কৃষি ফান্ড" />
+    <meta
+      property="og:description"
+      content="বৃষ্টি, তাপপ্রবাহ, শৈত্যপ্রবাহ, দমকা বাতাস, ছত্রাক রোগ ও শুষ্ক আবহাওয়ার সতর্কতা।"
+    />
+    <meta name="theme-color" content="#065F46" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a href="#top" class="kf-skip-link">মূল বিষয়বস্তুতে যান</a>
+
+    <div id="app-navbar"></div>
+
+    <main id="top" class="kf-main">
+      <section class="kf-section kf-page-hero">
+        <div class="kf-container">
+          <div class="kf-section__header-row kf-marketplace-header">
+            <div class="kf-section__header kf-section__header--flush">
+              <p class="kf-card__eyebrow">Derived from Open-Meteo forecast</p>
+              <h1 class="kf-section__title">কৃষি সতর্কতা ও মাঠ পরামর্শ</h1>
+              <p class="kf-section__subtitle">
+                প্রকৃত আবহাওয়া পূর্বাভাসের নির্ধারিত সীমা (thresholds) বিশ্লেষণ করে ভারী বৃষ্টি,
+                তাপপ্রবাহ, শৈত্যপ্রবাহ, দমকা বাতাস/স্প্রে, ছত্রাক রোগ এবং শুষ্কতার সতর্কতা।
+              </p>
+            </div>
+            <div class="kf-weather-header-actions">
+              <button type="button" id="alerts-refresh-btn" class="kf-btn kf-btn--primary kf-btn--sm">
+                সতর্কতা রিফ্রেশ করুন
+              </button>
+              <button type="button" id="alerts-notify-btn" class="kf-btn kf-btn--outline kf-btn--sm">
+                সতর্কতা বিজ্ঞপ্তি চালু করুন
+              </button>
+            </div>
+          </div>
+
+          <div class="kf-card kf-weather-controls-card">
+            <div id="location-picker"></div>
+
+            <div class="kf-alerts-filter-row">
+              <div class="kf-form__group">
+                <label for="alerts-crop-select" class="kf-form__label">
+                  ফসলভিত্তিক পরামর্শ নির্বাচন (Crop Focus)
+                </label>
+                <select id="alerts-crop-select" class="kf-input"></select>
+              </div>
+              <div class="kf-alerts-meta-wrap">
+                <span class="kf-form__label">অবস্থান ও পূর্বাভাস অবস্থা</span>
+                <p id="alerts-location-meta" class="kf-card__text">তথ্য লোড হচ্ছে...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Required Visible Bangla Disclaimer -->
+          <div class="kf-weather-disclaimer" role="note" style="margin-top: 1.25rem;">
+            <strong>দৃষ্টি আকর্ষণ:</strong>
+            <span>কৃষি সতর্কতাগুলো আবহাওয়া পূর্বাভাসভিত্তিক পরামর্শ; সরকারি BMD/DAE জরুরি নির্দেশনা নয়।</span>
+          </div>
+
+          <!-- Active Agricultural Alerts List -->
+          <div id="alerts-list" class="kf-auto-advisories-grid" aria-live="polite"></div>
+
+          <!-- Thresholds Explained Table -->
+          <div class="kf-card kf-thresholds-card kf-weather-subblock">
+            <div class="kf-section__header kf-section__header--flush">
+              <p class="kf-card__eyebrow">স্বচ্ছ নিয়মাবলি (alertThresholds.js)</p>
+              <h2 class="kf-subsection__title">সতর্কতা নির্ধারণের সীমা (Thresholds Explained)</h2>
+              <p class="kf-section__subtitle">
+                কোনো কাল্পনিক সতর্কতা তৈরি করা হয় না—শুধুমাত্র Open-Meteo পূর্বাভাসের নিচের মানদণ্ড
+                অতিক্রম করলে সতর্কতা প্রদর্শিত হয়।
+              </p>
+            </div>
+            <div class="kf-table-scroll">
+              <table class="kf-thresholds-table">
+                <thead>
+                  <tr>
+                    <th>সতর্কতার ধরন</th>
+                    <th>নজরদারি / তথ্য (Watch / Info)</th>
+                    <th>সতর্কতা (Warning)</th>
+                  </tr>
+                </thead>
+                <tbody id="alerts-thresholds-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Official BMD & BAMIS Reference Portals -->
+          <div class="kf-card kf-weather-official-card kf-weather-subblock">
+            <div class="kf-weather-official__head">
+              <div>
+                <p class="kf-card__eyebrow">সরকারি জরুরি আবহাওয়া পোর্টাল</p>
+                <h2 class="kf-subsection__title">BMD, BAMIS ও FFWC দাপ্তরিক তথ্যসূত্র</h2>
+              </div>
+              <a href="weather.html" class="kf-btn kf-btn--outline kf-btn--sm">
+                ৭ দিনের আবহাওয়া দেখুন →
+              </a>
+            </div>
+            <div id="alerts-official-portals" class="kf-official-portals-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <button
+      type="button"
+      id="back-to-top-btn"
+      class="kf-back-to-top"
+      aria-label="পৃষ্ঠার উপরে ফিরে যান"
+      title="উপরে ফিরে যান"
+      hidden
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <div id="toast-region" class="kf-toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/pages/alerts.js"></script>
+  </body>
+</html>

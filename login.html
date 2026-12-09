@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>লগইন ও নিবন্ধন — কৃষি ফান্ড (KRISHI FUND)</title>
+    <meta
+      name="description"
+      content="কৃষি ফান্ড অ্যাকাউন্টে লগইন বা নতুন কৃষক/বিনিয়োগকারী হিসেবে নিবন্ধন করুন।"
+    />
+    <meta name="theme-color" content="#065F46" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a href="#top" class="kf-skip-link">মূল বিষয়বস্তুতে যান</a>
+
+    <div id="app-navbar"></div>
+
+    <main id="top" class="kf-main">
+      <section class="kf-section kf-page-hero">
+        <div class="kf-container kf-container--narrow">
+          <div class="kf-card kf-auth-card">
+            <div class="kf-section__header kf-section__header--centered" style="margin-bottom: 1.5rem;">
+              <p class="kf-card__eyebrow">সদস্য প্রবেশ ও নিবন্ধন</p>
+              <h1 class="kf-section__title">কৃষি ফান্ড অ্যাকাউন্ট</h1>
+              <p class="kf-section__subtitle">
+                আপনার মোবাইল নম্বর ব্যবহার করে লগইন করুন অথবা নতুন কৃষক/বিনিয়োগকারী অ্যাকাউন্ট
+                তৈরি করুন।
+              </p>
+            </div>
+
+            <div class="kf-segmented kf-auth-tabs" role="group" aria-label="লগইন বা নিবন্ধন নির্বাচন">
+              <button
+                type="button"
+                class="kf-segmented__btn is-active"
+                data-auth-tab="login"
+                aria-pressed="true"
+              >
+                লগইন (Login)
+              </button>
+              <button
+                type="button"
+                class="kf-segmented__btn"
+                data-auth-tab="register"
+                aria-pressed="false"
+              >
+                নিবন্ধন (Register)
+              </button>
+            </div>
+
+            <p id="auth-error" class="kf-form__error" role="alert" hidden></p>
+
+            <!-- Login Panel -->
+            <div id="auth-panel-login">
+              <form id="login-form" class="kf-form" novalidate>
+                <div class="kf-form__group">
+                  <label for="login-phone" class="kf-form__label">মোবাইল নম্বর (বাংলাদেশ)</label>
+                  <input
+                    type="tel"
+                    id="login-phone"
+                    class="kf-input"
+                    placeholder="01712345678 বা ০১৭১২৩৪৫৬৭৮"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+                <div class="kf-form__group">
+                  <label for="login-pin" class="kf-form__label">পিন / পাসওয়ার্ড</label>
+                  <input
+                    type="password"
+                    id="login-pin"
+                    class="kf-input"
+                    placeholder="ন্যূনতম ৪ অক্ষর"
+                    autocomplete="current-password"
+                    required
+                  />
+                </div>
+                <button type="submit" class="kf-btn kf-btn--primary kf-btn--full">
+                  লগইন করুন
+                </button>
+              </form>
+            </div>
+
+            <!-- Register Panel -->
+            <div id="auth-panel-register" hidden>
+              <form id="register-form" class="kf-form" novalidate>
+                <div class="kf-form__group">
+                  <label for="reg-name" class="kf-form__label">পূর্ণ নাম</label>
+                  <input
+                    type="text"
+                    id="reg-name"
+                    class="kf-input"
+                    placeholder="যেমন: ফারহানা ইয়াসমিন"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="kf-form__group">
+                  <label for="reg-phone" class="kf-form__label">মোবাইল নম্বর (বাংলাদেশ)</label>
+                  <input
+                    type="tel"
+                    id="reg-phone"
+                    class="kf-input"
+                    placeholder="01712345678"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+                <div class="kf-form__group">
+                  <label for="reg-role" class="kf-form__label">আপনার ভূমিকা</label>
+                  <select id="reg-role" class="kf-input">
+                    <option value="investor">বিনিয়োগকারী (Investor)</option>
+                    <option value="farmer">কৃষক / উদ্যোক্তা (Farmer)</option>
+                    <option value="partner">কৃষি সরবরাহকারী (Partner)</option>
+                  </select>
+                </div>
+                <div class="kf-form__group">
+                  <label for="reg-pin" class="kf-form__label">নতুন পিন / পাসওয়ার্ড</label>
+                  <input
+                    type="password"
+                    id="reg-pin"
+                    class="kf-input"
+                    placeholder="ন্যূনতম ৪ অক্ষর"
+                    autocomplete="new-password"
+                    required
+                  />
+                </div>
+                <button type="submit" class="kf-btn kf-btn--primary kf-btn--full">
+                  অ্যাকাউন্ট তৈরি করুন
+                </button>
+              </form>
+            </div>
+
+            <!-- Auth Success State -->
+            <div id="auth-success" class="kf-success-box" hidden>
+              <h2 class="kf-success-box__title">লগইন সম্পন্ন হয়েছে</h2>
+              <p id="auth-success-text" class="kf-success-box__text"></p>
+              <div class="kf-form__actions" style="margin-top: 1rem;">
+                <a href="profile.html" class="kf-btn kf-btn--primary kf-btn--sm">
+                  প্রোফাইল ও সেটিংস দেখুন
+                </a>
+                <a href="index.html" class="kf-btn kf-btn--outline kf-btn--sm">
+                  ড্যাশবোর্ডে ফিরুন
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <button
+      type="button"
+      id="back-to-top-btn"
+      class="kf-back-to-top"
+      aria-label="পৃষ্ঠার উপরে ফিরে যান"
+      title="উপরে ফিরে যান"
+      hidden
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <div id="toast-region" class="kf-toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/pages/login.js"></script>
+  </body>
+</html>

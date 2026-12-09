@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KRISHI AI — কৃষি ফান্ড (KRISHI FUND)</title>
+    <meta
+      name="description"
+      content="KRISHI AI — বাংলাদেশের কৃষকদের জন্য বাংলায় ফসল, রোগবালাই, সার, সেচ ও কৃষি পরামর্শদাতা।"
+    />
+    <meta property="og:title" content="KRISHI AI — কৃষি ফান্ড" />
+    <meta
+      property="og:description"
+      content="বাংলায় ফসলের রোগবালাই, সার ব্যবস্থাপনা ও কৃষি পরামর্শ পেতে KRISHI AI সহায়কের সাথে কথা বলুন।"
+    />
+    <meta name="theme-color" content="#065F46" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a href="#top" class="kf-skip-link">মূল বিষয়বস্তুতে যান</a>
+
+    <div id="app-navbar"></div>
+
+    <main id="top" class="kf-main">
+      <section class="kf-section kf-page-hero kf-ai-section">
+        <div class="kf-container">
+          <div class="kf-ai-shell">
+            <div class="kf-card kf-ai-card">
+              <!-- KRISHI AI Header -->
+              <header class="kf-ai-header">
+                <div class="kf-ai-header__identity">
+                  <div class="kf-ai-avatar" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20V10" />
+                      <path d="M12 14c-4.5 0-7-2.5-7-6.5 4 0 7 2.5 7 6.5Z" />
+                      <path d="M12 11c0-4 2.8-6.5 7-6.5 0 4-3 6.5-7 6.5Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="kf-card__eyebrow">বাংলাদেশের স্মার্ট কৃষি সহায়ক</p>
+                    <h1 class="kf-ai-header__title">KRISHI AI</h1>
+                    <p class="kf-ai-header__subtitle">
+                      ফসল চাষ, পোকা-রোগবালাই, সার ও সেচ বিষয়ে বাংলায় তাৎক্ষণিক কৃষি পরামর্শ নিন।
+                    </p>
+                  </div>
+                </div>
+                <div class="kf-ai-header__actions">
+                  <button type="button" id="ai-new-chat-btn" class="kf-btn kf-btn--secondary kf-btn--sm">
+                    + নতুন কথোপকথন
+                  </button>
+                </div>
+              </header>
+
+              <!-- Suggested Prompts -->
+              <div class="kf-ai-prompts" aria-label="প্রস্তাবিত কৃষি প্রশ্ন">
+                <span class="kf-ai-prompts__label">দ্রুত প্রশ্ন:</span>
+                <button
+                  type="button"
+                  class="kf-weather-chip kf-ai-prompt-chip"
+                  data-ai-prompt="ধানে পোকা ধরা দিয়েছে কি করব?"
+                >
+                  ধানে পোকা ধরা দিয়েছে কি করব?
+                </button>
+                <button
+                  type="button"
+                  class="kf-weather-chip kf-ai-prompt-chip"
+                  data-ai-prompt="বোরো ধানের জন্য বিঘাপ্রতি সুষম সার ব্যবস্থাপনা কী?"
+                >
+                  বোরো ধানের সার ব্যবস্থাপনা
+                </button>
+                <button
+                  type="button"
+                  class="kf-weather-chip kf-ai-prompt-chip"
+                  data-ai-prompt="বর্ষা মৌসুমে সবজি ক্ষেতে জলাবদ্ধতা ও রোগ প্রতিরোধে করণীয় কী?"
+                >
+                  বর্ষায় সবজি ক্ষেত সুরক্ষা
+                </button>
+                <button
+                  type="button"
+                  class="kf-weather-chip kf-ai-prompt-chip"
+                  data-ai-prompt="আলুর নাবি ধ্বসা রোগ চেনার উপায় ও প্রতিকার কী?"
+                >
+                  আলুর নাবি ধ্বসা রোগ প্রতিকার
+                </button>
+              </div>
+
+              <!-- Error Banner -->
+              <div
+                id="ai-chat-error"
+                class="kf-tool-alert kf-tool-alert--error kf-ai-error"
+                role="alert"
+                hidden
+              ></div>
+
+              <!-- Chat Message Log -->
+              <div
+                id="ai-chat-messages"
+                class="kf-ai-messages"
+                role="log"
+                aria-live="polite"
+                aria-label="KRISHI AI কথোপকথন"
+              ></div>
+
+              <!-- Thinking / Loading Indicator -->
+              <div id="ai-chat-loading" class="kf-ai-loading" hidden aria-live="polite">
+                <span class="kf-ai-loading__dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </span>
+                <span>KRISHI AI ভাবছে...</span>
+              </div>
+
+              <!-- Chat Composer -->
+              <form id="ai-chat-form" class="kf-ai-composer" novalidate>
+                <label for="ai-chat-input" class="kf-sr-only">আপনার কৃষি প্রশ্ন লিখুন</label>
+                <textarea
+                  id="ai-chat-input"
+                  class="kf-input kf-ai-input"
+                  rows="2"
+                  maxlength="4000"
+                  placeholder="আপনার ফসল, পোকা, সার বা আবহাওয়া বিষয়ক প্রশ্ন বাংলায় লিখুন... (উদা: ধানে পোকা ধরা দিয়েছে কি করব?)"
+                  required
+                ></textarea>
+                <button type="submit" id="ai-chat-send-btn" class="kf-btn kf-btn--primary kf-ai-send-btn">
+                  পাঠান (Send)
+                </button>
+              </form>
+
+              <p class="kf-ai-footnote">
+                সতর্কতা: KRISHI AI সাধারণ কৃষি তথ্য ও পরামর্শ প্রদান করে। মাঠপর্যায়ে রাসায়নিক বালাইনাশক
+                প্রয়োগের আগে স্থানীয় উপজেলা কৃষি অফিস বা কৃষি কল সেন্টার (১৬১২৩)-এর পরামর্শ নিন।
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <button
+      type="button"
+      id="back-to-top-btn"
+      class="kf-back-to-top"
+      aria-label="পৃষ্ঠার উপরে ফিরে যান"
+      title="উপরে ফিরে যান"
+      hidden
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <div id="toast-region" class="kf-toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/pages/ai-chat.js"></script>
+  </body>
+</html>

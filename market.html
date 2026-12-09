@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>কৃষি মার্কেটপ্লেস — কৃষি ফান্ড (KRISHI FUND)</title>
+    <meta
+      name="description"
+      content="১২টি কৃষি বিভাগ, ১৫টি যাচাইকৃত কৃষি বিনিয়োগ প্রকল্প, খামার পর্যবেক্ষণ এবং অ্যানালিটিক্স ড্যাশবোর্ড।"
+    />
+    <meta name="theme-color" content="#065F46" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a href="#top" class="kf-skip-link">মূল বিষয়বস্তুতে যান</a>
+
+    <div id="app-navbar"></div>
+
+    <main id="top" class="kf-main">
+      <!-- 12 Agricultural Categories Showcase -->
+      <section id="categories" class="kf-section kf-section--subtle kf-page-hero">
+        <div class="kf-container">
+          <div class="kf-section__header-row kf-marketplace-header">
+            <div class="kf-section__header kf-section__header--flush">
+              <p class="kf-card__eyebrow">বাংলাদেশ কৃষি বিভাগসমূহ</p>
+              <h1 class="kf-section__title">১২টি খাতভিত্তিক কৃষি বিনিয়োগ বিভাগ</h1>
+              <p class="kf-section__subtitle">
+                ধান, সবজি, ফল ও মসলা থেকে শুরু করে মৎস্য, দুগ্ধ, পোল্ট্রি, ব্ল্যাক বেঙ্গল ছাগল,
+                হাইড্রোপনিক, মধু ও বাণিজ্যিক ফুল চাষ—যেকোনো বিভাগ বেছে নিয়ে প্রকল্প দেখুন।
+              </p>
+            </div>
+            <p id="categories-summary-count" class="kf-projects-count">১২টি কৃষি বিভাগ · ১৫টি প্রকল্প</p>
+          </div>
+
+          <div id="categories-grid" class="kf-categories-grid"></div>
+        </div>
+      </section>
+
+      <!-- Investment Marketplace (15 Bangladeshi Projects) -->
+      <section id="projects" class="kf-section">
+        <div class="kf-container">
+          <div class="kf-section__header-row kf-marketplace-header">
+            <div class="kf-section__header kf-section__header--flush">
+              <p class="kf-card__eyebrow">বিনিয়োগ মার্কেটপ্লেস</p>
+              <h2 class="kf-section__title">চলমান ও আসন্ন কৃষি প্রকল্পসমূহ</h2>
+              <p class="kf-section__subtitle">
+                অঞ্চল, ফসলের বিভাগ, জমির পরিমাণ, অর্থায়ন অগ্রগতি এবং মেয়াদ অনুযায়ী আপনার উপযুক্ত
+                কৃষি প্রকল্প খুঁজে নিন।
+              </p>
+            </div>
+            <p id="projects-count" class="kf-projects-count">মোট ১৫টি প্রকল্প প্রদর্শিত হচ্ছে</p>
+          </div>
+
+          <div class="kf-marketplace-toolbar" aria-label="প্রকল্প অনুসন্ধান ও ফিল্টার">
+            <div class="kf-marketplace-toolbar__top">
+              <div class="kf-search-box">
+                <label for="marketplace-search" class="kf-sr-only">
+                  প্রকল্পের নাম, ফসল বা জেলা দিয়ে খুঁজুন
+                </label>
+                <svg class="kf-search-box__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="marketplace-search"
+                  class="kf-input kf-search-box__input"
+                  placeholder="প্রকল্পের নাম, ফসলের জাত বা জেলা দিয়ে খুঁজুন (যেমন: ধান, বগুড়া, মধু, গোলাপ)..."
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="marketplace-search-clear"
+                  class="kf-search-box__clear"
+                  aria-label="অনুসন্ধান মুছুন"
+                  hidden
+                >
+                  ×
+                </button>
+              </div>
+
+              <div class="kf-marketplace-selects">
+                <div class="kf-select-field">
+                  <label for="marketplace-status-filter" class="kf-select-field__label">অবস্থা</label>
+                  <select id="marketplace-status-filter" class="kf-input kf-select-field__control">
+                    <option value="all">সব অবস্থা</option>
+                    <option value="active">চলমান</option>
+                    <option value="upcoming">শীঘ্রই শুরু</option>
+                    <option value="funded">অর্থায়ন সম্পন্ন</option>
+                  </select>
+                </div>
+
+                <div class="kf-select-field">
+                  <label for="marketplace-sort" class="kf-select-field__label">সাজান</label>
+                  <select id="marketplace-sort" class="kf-input kf-select-field__control">
+                    <option value="default">ডিফল্ট ক্রম</option>
+                    <option value="progress-desc">অগ্রগতি: বেশি থেকে কম</option>
+                    <option value="progress-asc">অগ্রগতি: কম থেকে বেশি</option>
+                    <option value="duration-asc">মেয়াদ: কম থেকে বেশি</option>
+                    <option value="duration-desc">মেয়াদ: বেশি থেকে কম</option>
+                    <option value="land-desc">জমির পরিমাণ: বেশি থেকে কম</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div
+              id="marketplace-category-filters"
+              class="kf-segmented kf-marketplace-categories"
+              role="group"
+              aria-label="কৃষি বিভাগ নির্বাচন"
+            ></div>
+          </div>
+
+          <div id="projects-grid" class="kf-grid kf-grid--3" aria-busy="true"></div>
+
+          <div id="projects-empty" class="kf-empty-state" role="status" hidden>
+            <h3 class="kf-empty-state__title">কোনো প্রকল্প পাওয়া যায়নি</h3>
+            <p class="kf-empty-state__text">
+              আপনার অনুসন্ধান বা নির্বাচিত ফিল্টারের সাথে মিলছে এমন কোনো কৃষি প্রকল্প এই মুহূর্তে নেই।
+            </p>
+            <button type="button" id="marketplace-reset-btn" class="kf-btn kf-btn--outline">
+              সব ফিল্টার রিসেট করুন
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Farm Monitoring & Tracking -->
+      <section id="farm-tracking" class="kf-section kf-section--subtle">
+        <div class="kf-container">
+          <div class="kf-section__header-row kf-marketplace-header">
+            <div class="kf-section__header kf-section__header--flush">
+              <p class="kf-card__eyebrow">মাঠ পর্যবেক্ষণ ড্যাশবোর্ড</p>
+              <h2 class="kf-section__title">খামার ও ফসল পর্যবেক্ষণ</h2>
+              <p class="kf-section__subtitle">
+                বর্ধনশীল, পরিচর্যা, ফসল সংগ্রহ এবং সংগ্রহ সম্পন্ন পর্যায় অনুযায়ী বাংলাদেশের
+                বিভিন্ন অঞ্চলের খামার অগ্রগতি ও কার্যক্রম টাইমলাইন দেখুন।
+              </p>
+            </div>
+            <div class="kf-tracking-header-actions">
+              <p id="farm-tracking-count" class="kf-projects-count">৬টি খামারের নমুনা প্রতিবেদন</p>
+              <button type="button" id="farm-refresh-btn" class="kf-btn kf-btn--outline kf-btn--sm">
+                তথ্য হালনাগাদ
+              </button>
+            </div>
+          </div>
+
+          <div class="kf-tracking-demo-note" role="note">
+            <strong>নমুনা পর্যবেক্ষণ তথ্য:</strong>
+            <span>
+              এখানে প্রদর্শিত খামার অগ্রগতি, তারিখ ও মাঠ প্রতিবেদনগুলো নির্ধারিত কৃষি কর্মকর্তা
+              পরিদর্শনের কাল্পনিক উদাহরণ ডেটা।
+            </span>
+          </div>
+
+          <div class="kf-tracking-controls">
+            <div
+              class="kf-segmented kf-tracking-filters"
+              role="group"
+              aria-label="খামারের পর্যায় অনুযায়ী ফিল্টার"
+            >
+              <button type="button" class="kf-segmented__btn is-active" data-farm-filter="all" aria-pressed="true">সব খামার</button>
+              <button type="button" class="kf-segmented__btn" data-farm-filter="growing" aria-pressed="false">বর্ধনশীল পর্যায়</button>
+              <button type="button" class="kf-segmented__btn" data-farm-filter="maintenance" aria-pressed="false">পরিচর্যা পর্যায়</button>
+              <button type="button" class="kf-segmented__btn" data-farm-filter="harvesting" aria-pressed="false">ফসল সংগ্রহ চলছে</button>
+              <button type="button" class="kf-segmented__btn" data-farm-filter="completed" aria-pressed="false">সংগ্রহ সম্পন্ন</button>
+            </div>
+          </div>
+
+          <div class="kf-tracking-workspace">
+            <div>
+              <div id="farm-cards-grid" class="kf-farm-grid" aria-busy="true"></div>
+              <div id="farm-cards-empty" class="kf-empty-state" role="status" hidden>
+                <h3 class="kf-empty-state__title">এই পর্যায়ে কোনো খামার নেই</h3>
+                <p class="kf-empty-state__text">নির্বাচিত পর্যায়ের অধীনে কোনো খামার পাওয়া যায়নি।</p>
+                <button type="button" id="farm-reset-btn" class="kf-btn kf-btn--outline kf-btn--sm">সব খামার দেখুন</button>
+              </div>
+            </div>
+
+            <aside class="kf-card kf-timeline-panel" aria-label="সাম্প্রতিক খামার কার্যক্রম টাইমলাইন">
+              <div class="kf-timeline-panel__header">
+                <p class="kf-card__eyebrow">মাঠ প্রতিবেদন লগ</p>
+                <h3 class="kf-timeline-panel__title">খামার কার্যক্রম টাইমলাইন</h3>
+                <p class="kf-timeline-panel__subtitle">
+                  নির্বাচিত পর্যায়ের খামারগুলোর সর্বশেষ পরিদর্শন ও পরিচর্যা বিবরণ।
+                </p>
+              </div>
+              <ol id="farm-activity-feed" class="kf-timeline-feed"></ol>
+              <p id="farm-timeline-empty" class="kf-timeline-panel__subtitle" hidden>
+                নির্বাচিত পর্যায়ে কোনো সাম্প্রতিক কার্যক্রম লগ নেই।
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Dashboard -->
+      <section id="analytics-dashboard" class="kf-section">
+        <div class="kf-container">
+          <div class="kf-section__header-row kf-marketplace-header">
+            <div class="kf-section__header kf-section__header--flush">
+              <p class="kf-card__eyebrow">প্ল্যাটফর্ম বিশ্লেষণ ও পরিসংখ্যান</p>
+              <h2 class="kf-section__title">কৃষি ফান্ড অ্যানালিটিক্স ড্যাশবোর্ড</h2>
+              <p class="kf-section__subtitle">
+                নমুনা বিনিয়োগ প্রবৃদ্ধি, কৃষি প্রকল্পের বিভাগীয় বিন্যাস ও তহবিল সংগ্রহ অগ্রগতি।
+              </p>
+            </div>
+
+            <div class="kf-segmented kf-analytics-timeframe" role="group" aria-label="সময়ের পরিসর নির্বাচন">
+              <button type="button" class="kf-segmented__btn is-active" data-analytics-window="6" aria-pressed="true">৬ মাস</button>
+              <button type="button" class="kf-segmented__btn" data-analytics-window="3" aria-pressed="false">সর্বশেষ ৩ মাস</button>
+            </div>
+          </div>
+
+          <div class="kf-analytics-kpis" role="region" aria-label="মূল নমুনা পরিসংখ্যান কার্ডসমূহ">
+            <article class="kf-card kf-kpi-card">
+              <p class="kf-kpi-card__label">মোট নমুনা বিনিয়োগ</p>
+              <p id="kpi-demo-investment" class="kf-kpi-card__value">৳ ৮৮,৫০,০০০</p>
+              <p class="kf-kpi-card__sub">চলমান ও সমাপ্ত মৌসুমের ক্রমবর্ধমান পোর্টফোলিও</p>
+            </article>
+            <article class="kf-card kf-kpi-card">
+              <p class="kf-kpi-card__label">মোট কৃষি প্রকল্প</p>
+              <p id="kpi-total-projects" class="kf-kpi-card__value">১৫টি</p>
+              <p id="kpi-total-projects-sub" class="kf-kpi-card__sub">১২টি কৃষি বিভাগে তালিকাভুক্ত প্রকল্প</p>
+            </article>
+            <article class="kf-card kf-kpi-card">
+              <p class="kf-kpi-card__label">মোট সংগৃহীত তহবিল</p>
+              <p id="kpi-funding-collected" class="kf-kpi-card__value">৳ ৭৮,১৯,০০০</p>
+              <p id="kpi-funding-sub" class="kf-kpi-card__sub">লক্ষ্য ৳ ১,০৮,৭০,০০০-এর ৭২% সংগৃহীত</p>
+            </article>
+            <article class="kf-card kf-kpi-card">
+              <p class="kf-kpi-card__label">সক্রিয় খামার</p>
+              <p id="kpi-active-farms" class="kf-kpi-card__value">৫টি</p>
+              <p id="kpi-active-farms-sub" class="kf-kpi-card__sub">মোট ৬টির মধ্যে ৫টি চলমান, ১টি সম্পন্ন</p>
+            </article>
+          </div>
+
+          <div class="kf-analytics-charts">
+            <article class="kf-card kf-chart-card">
+              <div class="kf-chart-card__header">
+                <div>
+                  <p class="kf-card__eyebrow">ক্রমবর্ধমান ধারা</p>
+                  <h3 class="kf-chart-card__title">বিনিয়োগ প্রবৃদ্ধি</h3>
+                </div>
+                <p id="analytics-growth-summary" class="kf-chart-card__meta"></p>
+              </div>
+              <div class="kf-chart-canvas-wrap">
+                <canvas id="chart-investment-growth" aria-label="মাসিক ক্রমবর্ধমান নমুনা বিনিয়োগ প্রবৃদ্ধি চার্ট"></canvas>
+              </div>
+            </article>
+
+            <article class="kf-card kf-chart-card">
+              <div class="kf-chart-card__header">
+                <div>
+                  <p class="kf-card__eyebrow">পোর্টফোলিও বৈচিত্র্য</p>
+                  <h3 class="kf-chart-card__title">প্রকল্প বিভাগ বিন্যাস</h3>
+                </div>
+                <p id="analytics-category-meta" class="kf-chart-card__meta">মোট ১৫টি প্রকল্প · ১২ বিভাগ</p>
+              </div>
+              <div class="kf-category-chart-layout">
+                <div class="kf-chart-canvas-wrap kf-chart-canvas-wrap--doughnut">
+                  <canvas id="chart-category-distribution" aria-label="কৃষি প্রকল্পের বিভাগ অনুযায়ী বিন্যাস চার্ট"></canvas>
+                </div>
+                <ul id="analytics-category-legend" class="kf-analytics-legend"></ul>
+              </div>
+            </article>
+
+            <article class="kf-card kf-chart-card">
+              <div class="kf-chart-card__header kf-chart-card__header--wrap">
+                <div>
+                  <p class="kf-card__eyebrow">মার্কেটপ্লেস লক্ষ্যমাত্রা</p>
+                  <h3 class="kf-chart-card__title">তহবিল সংগ্রহ অগ্রগতি</h3>
+                </div>
+                <div class="kf-segmented kf-analytics-metric-toggle" role="group" aria-label="অর্থায়ন প্রদর্শনের ধরন">
+                  <button type="button" class="kf-segmented__btn is-active" data-funding-metric="amount" aria-pressed="true">টাকা (৳)</button>
+                  <button type="button" class="kf-segmented__btn" data-funding-metric="percent" aria-pressed="false">শতাংশ (%)</button>
+                </div>
+              </div>
+              <div class="kf-chart-canvas-wrap kf-chart-canvas-wrap--tall">
+                <canvas id="chart-funding-progress" aria-label="প্রকল্পভিত্তিক তহবিল সংগ্রহ অগ্রগতি চার্ট"></canvas>
+              </div>
+            </article>
+
+            <article class="kf-card kf-chart-card">
+              <div class="kf-chart-card__header kf-chart-card__header--wrap">
+                <div>
+                  <p class="kf-card__eyebrow">মাঠ পর্যবেক্ষণ লগ</p>
+                  <h3 class="kf-chart-card__title">মাসিক খামার কার্যক্রম</h3>
+                </div>
+                <p id="analytics-activity-summary" class="kf-chart-card__meta"></p>
+              </div>
+              <div class="kf-chart-canvas-wrap kf-chart-canvas-wrap--tall">
+                <canvas id="chart-monthly-activity" aria-label="মাসিক খামার পরিদর্শন, পরিচর্যা ও সংগ্রহ কার্যক্রম চার্ট"></canvas>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <!-- Project Details Modal -->
+    <div id="project-details-modal" class="kf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="project-details-title" hidden>
+      <div class="kf-modal kf-modal--wide">
+        <div class="kf-modal__header">
+          <div>
+            <div class="kf-details-modal__top-meta">
+              <p id="pd-meta" class="kf-card__eyebrow"></p>
+              <span aria-hidden="true">·</span>
+              <span id="pd-status" class="kf-status-label"></span>
+            </div>
+            <h2 id="project-details-title" class="kf-modal__title"></h2>
+          </div>
+          <button type="button" class="kf-btn kf-btn--ghost kf-btn--icon" data-close-details aria-label="প্রকল্প বিবরণ বন্ধ করুন">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="kf-details-modal__body">
+          <div class="kf-media-frame kf-details-modal__media">
+            <img id="pd-image" alt="" class="kf-media-frame__img" width="1200" height="896" decoding="async" referrerpolicy="no-referrer" hidden />
+          </div>
+          <p id="pd-summary" class="kf-details-modal__summary"></p>
+          <div class="kf-progress kf-details-modal__progress">
+            <div class="kf-progress__labels">
+              <span id="pd-raised"></span>
+              <span id="pd-pct" class="kf-progress__pct"></span>
+            </div>
+            <div class="kf-progress__track"><div id="pd-progress-bar" class="kf-progress__fill"></div></div>
+          </div>
+          <div class="kf-details-metrics">
+            <div class="kf-details-metric"><span class="kf-project-stat__label">প্রয়োজনীয় তহবিল</span><span id="pd-target" class="kf-project-stat__value"></span></div>
+            <div class="kf-details-metric"><span class="kf-project-stat__label">প্রকল্প মেয়াদ</span><span id="pd-duration" class="kf-project-stat__value"></span></div>
+            <div class="kf-details-metric"><span class="kf-project-stat__label">সম্ভাব্য রিটার্ন</span><span id="pd-return" class="kf-project-stat__value"></span></div>
+            <div class="kf-details-metric"><span class="kf-project-stat__label">জমির পরিমাণ</span><span id="pd-land-area" class="kf-project-stat__value"></span></div>
+            <div class="kf-details-metric"><span class="kf-project-stat__label">ন্যূনতম ইউনিট</span><span id="pd-min-unit" class="kf-project-stat__value"></span></div>
+            <div class="kf-details-metric kf-details-metric--span2"><span class="kf-project-stat__label">ফসল / জাত ও মৌসুম</span><span id="pd-crop-variety" class="kf-project-stat__value"></span></div>
+          </div>
+          <div class="kf-details-info-block">
+            <p class="kf-details-info-block__label">প্রধান কৃষক ও অংশগ্রহণ</p>
+            <p id="pd-lead-farmer" class="kf-details-info-block__value"></p>
+          </div>
+          <div class="kf-details-info-block">
+            <p class="kf-details-info-block__label">প্রকল্পের মূল বৈশিষ্ট্য</p>
+            <ul id="pd-highlights" class="kf-details-highlights"></ul>
+          </div>
+          <div class="kf-details-info-block">
+            <p class="kf-details-info-block__label">ঝুঁকি ব্যবস্থাপনা ও বীমা</p>
+            <p id="pd-risk" class="kf-details-info-block__text"></p>
+          </div>
+        </div>
+        <div class="kf-form__actions kf-details-modal__footer">
+          <button type="button" class="kf-btn kf-btn--outline" data-close-details>বন্ধ করুন</button>
+          <button type="button" id="pd-knowledge-btn" class="kf-btn kf-btn--outline">চাষাবাদ গাইড দেখুন</button>
+          <button type="button" id="pd-calc-btn" class="kf-btn kf-btn--secondary">রিটার্ন হিসাব করুন</button>
+          <button type="button" id="pd-invest-btn" class="kf-btn kf-btn--primary">এই প্রকল্পে বিনিয়োগ করুন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Farm Tracking Modal -->
+    <div id="farm-tracking-modal" class="kf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="farm-tracking-title" hidden>
+      <div class="kf-modal kf-modal--wide">
+        <div class="kf-modal__header">
+          <div>
+            <div class="kf-details-modal__top-meta">
+              <p id="ft-meta" class="kf-card__eyebrow"></p>
+              <span aria-hidden="true">·</span>
+              <span id="ft-status" class="kf-status-label"></span>
+            </div>
+            <h2 id="farm-tracking-title" class="kf-modal__title"></h2>
+            <p id="ft-updated" class="kf-modal-updated"></p>
+          </div>
+          <button type="button" class="kf-btn kf-btn--ghost kf-btn--icon" data-close-farm-modal aria-label="খামার ট্র্যাকিং বিবরণ বন্ধ করুন">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="kf-details-modal__body">
+          <div class="kf-media-frame kf-details-modal__media kf-farm-modal__media">
+            <img id="ft-image" alt="" class="kf-media-frame__img" width="1200" height="896" decoding="async" referrerpolicy="no-referrer" hidden />
+          </div>
+          <p id="ft-monitoring-note" class="kf-details-modal__summary"></p>
+          <div class="kf-progress kf-details-modal__progress">
+            <div class="kf-progress__labels">
+              <span>মৌসুমি খামার অগ্রগতি</span>
+              <span id="ft-pct" class="kf-progress__pct"></span>
+            </div>
+            <div class="kf-progress__track"><div id="ft-progress-bar" class="kf-progress__fill"></div></div>
+          </div>
+          <div class="kf-details-metrics">
+            <div class="kf-details-metric"><span class="kf-project-stat__label">আবাদকৃত ফসল</span><span id="ft-crop" class="kf-project-stat__value"></span></div>
+            <div class="kf-details-metric"><span class="kf-project-stat__label">খামারের পরিধি</span><span id="ft-specs" class="kf-project-stat__value"></span></div>
+            <div class="kf-details-metric"><span class="kf-project-stat__label">সম্ভাব্য সংগ্রহ</span><span id="ft-harvest-date" class="kf-project-stat__value"></span></div>
+            <div class="kf-details-metric"><span class="kf-project-stat__label">তদারকি কর্মকর্তা</span><span id="ft-agronomist" class="kf-project-stat__value"></span></div>
+          </div>
+          <div class="kf-details-info-block">
+            <p class="kf-details-info-block__label">খামার কার্যক্রম টাইমলাইন (কাল্পনিক নমুনা প্রতিবেদন)</p>
+            <ol id="ft-timeline" class="kf-modal-timeline"></ol>
+          </div>
+        </div>
+        <div class="kf-form__actions kf-details-modal__footer kf-farm-modal__footer">
+          <p class="kf-farm-modal__demo-hint">নমুনা মাঠ প্রতিবেদন (তাৎক্ষণিক সেন্সর সংযোগ নয়)</p>
+          <button type="button" id="ft-close-footer-btn" class="kf-btn kf-btn--primary" data-close-farm-modal>বন্ধ করুন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Investment & Early Access Modal -->
+    <div id="early-access-modal" class="kf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="early-access-title" hidden>
+      <div class="kf-modal">
+        <div class="kf-modal__header">
+          <div>
+            <p class="kf-card__eyebrow">বিনিয়োগ ও নিবন্ধন</p>
+            <h2 id="early-access-title" class="kf-modal__title">কৃষি ফান্ড বিনিয়োগ ও নিবন্ধন</h2>
+          </div>
+          <button type="button" class="kf-btn kf-btn--ghost kf-btn--icon" data-close-modal aria-label="মোডাল বন্ধ করুন">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="ea-project-context" class="kf-project-context" hidden>
+          <p id="ea-project-name" class="kf-project-context__title"></p>
+          <p id="ea-project-meta" class="kf-project-context__meta"></p>
+        </div>
+        <form id="early-access-form" class="kf-form" novalidate>
+          <div class="kf-form__group">
+            <label for="ea-name" class="kf-form__label">আপনার পূর্ণ নাম</label>
+            <input type="text" id="ea-name" name="fullName" class="kf-input" placeholder="যেমন: মো. রাশেদুল ইসলাম" autocomplete="name" aria-describedby="ea-name-error" required />
+            <p id="ea-name-error" class="kf-field-error" hidden></p>
+          </div>
+          <div class="kf-form__group">
+            <label for="ea-phone" class="kf-form__label">মোবাইল নম্বর (বাংলাদেশ)</label>
+            <input type="tel" id="ea-phone" name="phone" class="kf-input" placeholder="01712345678 বা ০১৭১২৩৪৫৬৭৮" autocomplete="tel" aria-describedby="ea-phone-error" required />
+            <p id="ea-phone-error" class="kf-field-error" hidden></p>
+          </div>
+          <div id="ea-amount-group" class="kf-form__group" hidden>
+            <label for="ea-amount" class="kf-form__label">সম্ভাব্য বিনিয়োগের পরিমাণ (টাকা)</label>
+            <input type="text" inputmode="numeric" id="ea-amount" name="amount" class="kf-input" placeholder="যেমন: 10000 বা ১০০০০" aria-describedby="ea-amount-error" />
+            <p id="ea-amount-error" class="kf-field-error" hidden></p>
+          </div>
+          <div class="kf-form__group">
+            <label for="ea-role" class="kf-form__label">আপনার ভূমিকা</label>
+            <select id="ea-role" name="role" class="kf-input" aria-describedby="ea-role-error">
+              <option value="investor">বিনিয়োগকারী</option>
+              <option value="farmer">কৃষক / উদ্যোক্তা</option>
+              <option value="partner">কৃষি সরবরাহকারী</option>
+            </select>
+            <p id="ea-role-error" class="kf-field-error" hidden></p>
+          </div>
+          <p id="ea-error" class="kf-form__error" role="alert" hidden></p>
+          <div class="kf-form__actions">
+            <button type="button" class="kf-btn kf-btn--outline" data-close-modal>বাতিল করুন</button>
+            <button type="submit" id="ea-submit-btn" class="kf-btn kf-btn--primary">আবেদন নিশ্চিত করুন</button>
+          </div>
+        </form>
+        <div id="early-access-success" class="kf-success-box" hidden>
+          <h3 class="kf-success-box__title">আবেদন সম্পন্ন হয়েছে</h3>
+          <p id="early-access-summary" class="kf-success-box__text"></p>
+          <div class="kf-form__actions">
+            <button type="button" id="ea-reset-btn" class="kf-btn kf-btn--outline kf-btn--sm">তথ্য পরিবর্তন করুন</button>
+            <button type="button" class="kf-btn kf-btn--primary kf-btn--sm" data-close-modal>সম্পন্ন</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="back-to-top-btn"
+      class="kf-back-to-top"
+      aria-label="পৃষ্ঠার উপরে ফিরে যান"
+      title="উপরে ফিরে যান"
+      hidden
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <div id="toast-region" class="kf-toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/pages/market.js"></script>
+  </body>
+</html>

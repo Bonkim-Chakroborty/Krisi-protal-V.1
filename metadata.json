@@ -1,0 +1,6 @@
+{
+  "name": "KRISHI FUND — কৃষি ফান্ড",
+  "description": "বাংলাদেশের কৃষকদের জন্য স্বচ্ছ ও আধুনিক কৃষি বিনিয়োগ প্ল্যাটফর্ম — Phase 1 Foundation Shell।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

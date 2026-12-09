@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>আবহাওয়া পূর্বাভাস — কৃষি ফান্ড (KRISHI FUND)</title>
+    <meta
+      name="description"
+      content="Open-Meteo থেকে সরাসরি বর্তমান আবহাওয়া, ২৪ ঘণ্টার চার্ট, ৭ দিনের পূর্বাভাস এবং বাংলাদেশের বিভাগ-জেলা-উপজেলা নির্বাচক।"
+    />
+    <meta property="og:title" content="আবহাওয়া পূর্বাভাস — কৃষি ফান্ড" />
+    <meta
+      property="og:description"
+      content="বাংলাদেশের যেকোনো উপজেলার ৭ দিনের কৃষি আবহাওয়া পূর্বাভাস ও ঘণ্টাভিত্তিক বিশ্লেষণ।"
+    />
+    <meta name="theme-color" content="#065F46" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a href="#top" class="kf-skip-link">মূল বিষয়বস্তুতে যান</a>
+
+    <div id="app-navbar"></div>
+
+    <main id="top" class="kf-main">
+      <section class="kf-section kf-page-hero">
+        <div class="kf-container">
+          <div class="kf-section__header-row kf-marketplace-header">
+            <div class="kf-section__header kf-section__header--flush">
+              <p class="kf-card__eyebrow">Open-Meteo প্রকৃত আবহাওয়া তথ্য</p>
+              <h1 class="kf-section__title">৭ দিনের কৃষি আবহাওয়া পূর্বাভাস</h1>
+              <p class="kf-section__subtitle">
+                বাংলাদেশের বিভাগ, জেলা ও উপজেলা নির্বাচন করুন অথবা জিপিএস/শহর অনুসন্ধান দিয়ে
+                সরাসরি Open-Meteo থেকে বর্তমান আবহাওয়া, ২৪ ঘণ্টার চার্ট ও ৭ দিনের পূর্বাভাস দেখুন।
+              </p>
+            </div>
+            <div class="kf-weather-header-actions">
+              <button type="button" id="weather-refresh-btn" class="kf-btn kf-btn--primary kf-btn--sm">
+                তথ্য রিফ্রেশ করুন (Refresh)
+              </button>
+              <label class="kf-weather-autorefresh-label" for="weather-auto-refresh">
+                <input type="checkbox" id="weather-auto-refresh" checked />
+                <span>১৫ মিনিট স্বয়ংক্রিয় আপডেট</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="kf-card kf-weather-controls-card">
+            <!-- Shared Division -> District -> Upazila Cascading Selector -->
+            <div id="location-picker"></div>
+
+            <!-- Open-Meteo Manual Geocoding Search & Dhaka Initial Suggestion -->
+            <div class="kf-weather-search-row">
+              <form id="weather-search-form" class="kf-weather-search-form" novalidate>
+                <label for="weather-search-input" class="kf-sr-only">
+                  শহর বা জেলা খুঁজুন (Open-Meteo Geocoding)
+                </label>
+                <input
+                  type="search"
+                  id="weather-search-input"
+                  class="kf-input"
+                  placeholder="জেলা বা শহর খুঁজুন (প্রস্তাবিত: Dhaka / ঢাকা, Bogura, Rajshahi, Sylhet)..."
+                  autocomplete="off"
+                />
+                <button type="submit" id="weather-search-submit-btn" class="kf-btn kf-btn--primary">
+                  স্থান খুঁজুন (Search)
+                </button>
+              </form>
+            </div>
+
+            <div class="kf-weather-suggestions" aria-label="প্রস্তাবিত স্থানসমূহ">
+              <span class="kf-weather-suggestions__label">প্রস্তাবিত স্থান:</span>
+              <button
+                type="button"
+                class="kf-weather-chip"
+                data-weather-quick="Dhaka"
+                data-lat="23.8103"
+                data-lon="90.4125"
+                data-label="ঢাকা, বাংলাদেশ"
+              >
+                ঢাকা (Dhaka)
+              </button>
+              <button
+                type="button"
+                class="kf-weather-chip"
+                data-weather-quick="Bogura"
+                data-lat="24.8481"
+                data-lon="89.3730"
+                data-label="বগুড়া, বাংলাদেশ"
+              >
+                বগুড়া (Bogura)
+              </button>
+              <button
+                type="button"
+                class="kf-weather-chip"
+                data-weather-quick="Rajshahi"
+                data-lat="24.3745"
+                data-lon="88.6042"
+                data-label="রাজশাহী, বাংলাদেশ"
+              >
+                রাজশাহী (Rajshahi)
+              </button>
+              <button
+                type="button"
+                class="kf-weather-chip"
+                data-weather-quick="Sylhet"
+                data-lat="24.8949"
+                data-lon="91.8687"
+                data-label="সিলেট, বাংলাদেশ"
+              >
+                সিলেট (Sylhet)
+              </button>
+              <button
+                type="button"
+                class="kf-weather-chip"
+                data-weather-quick="Khulna"
+                data-lat="22.8456"
+                data-lon="89.5403"
+                data-label="খুলনা, বাংলাদেশ"
+              >
+                খুলনা (Khulna)
+              </button>
+            </div>
+
+            <div id="weather-search-results" class="kf-weather-search-results" hidden aria-live="polite"></div>
+
+            <!-- Provenance, Cache Status & Last Updated Strip -->
+            <div id="weather-integrity-strip" class="kf-weather-integrity" aria-live="polite"></div>
+
+            <!-- API Failure Error Banner with Retry -->
+            <div
+              id="weather-error-banner"
+              class="kf-tool-alert kf-tool-alert--error kf-weather-error"
+              role="alert"
+              hidden
+            ></div>
+          </div>
+
+          <!-- Current Weather & 6 Agricultural Metrics -->
+          <div id="weather-current-wrap" class="kf-weather-current-wrap" aria-live="polite"></div>
+
+          <!-- 24-Hour Hourly Chart (Chart.js) -->
+          <div class="kf-weather-subblock">
+            <div class="kf-weather-subblock__head">
+              <div>
+                <p class="kf-card__eyebrow">তাপমাত্রা ও বৃষ্টির সম্ভাবনা গ্রাফ</p>
+                <h2 class="kf-subsection__title">আগামী ২৪ ঘণ্টার আবহাওয়া চার্ট</h2>
+              </div>
+              <p class="kf-tip-card__date">Open-Meteo hourly forecast (timezone=auto)</p>
+            </div>
+            <div class="kf-card kf-chart-card">
+              <div class="kf-chart-canvas-wrap kf-chart-canvas-wrap--hourly">
+                <canvas
+                  id="weather-hourly-chart"
+                  aria-label="২৪ ঘণ্টার তাপমাত্রা ও বৃষ্টির সম্ভাবনা চার্ট"
+                ></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 24-Hour Hourly Strip -->
+          <div class="kf-weather-subblock">
+            <div class="kf-weather-subblock__head">
+              <div>
+                <p class="kf-card__eyebrow">ঘণ্টাভিত্তিক পূর্বাভাস</p>
+                <h2 class="kf-subsection__title">আগামী ২৪ ঘণ্টার আবহাওয়ার বিবরণ</h2>
+              </div>
+            </div>
+            <div
+              id="weather-hourly-strip"
+              class="kf-weather-hourly-strip"
+              tabindex="0"
+              aria-label="২৪ ঘণ্টার আবহাওয়ার পূর্বাভাস তালিকা"
+            ></div>
+          </div>
+
+          <!-- 7-Day Daily Forecast -->
+          <div class="kf-weather-subblock">
+            <div class="kf-weather-subblock__head">
+              <div>
+                <p class="kf-card__eyebrow">সাপ্তাহিক পূর্বাভাস (7-Day Forecast)</p>
+                <h2 class="kf-subsection__title">আগামী ৭ দিনের আবহাওয়ার পূর্বাভাস</h2>
+              </div>
+              <p class="kf-tip-card__date">সর্বনিম্ন–সর্বোচ্চ তাপমাত্রা, বৃষ্টি, সম্ভাবনা ও বাতাস</p>
+            </div>
+            <div id="weather-daily-grid" class="kf-weather-daily-grid"></div>
+          </div>
+
+          <!-- Link Card to Alerts Page -->
+          <div class="kf-card kf-dash-card kf-weather-subblock">
+            <div class="kf-dash-card__foot">
+              <div>
+                <p class="kf-card__eyebrow">পূর্বাভাসভিত্তিক কৃষি সতর্কতা</p>
+                <p id="weather-alerts-link-summary" class="kf-card__text">
+                  পূর্বাভাস অনুযায়ী সক্রিয় কৃষি সতর্কতাগুলো দেখতে সতর্কতা পৃষ্ঠায় যান।
+                </p>
+              </div>
+              <a href="alerts.html" class="kf-btn kf-btn--secondary">কৃষি সতর্কতা পৃষ্ঠা দেখুন →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <button
+      type="button"
+      id="back-to-top-btn"
+      class="kf-back-to-top"
+      aria-label="পৃষ্ঠার উপরে ফিরে যান"
+      title="উপরে ফিরে যান"
+      hidden
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <div id="toast-region" class="kf-toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/pages/weather.js"></script>
+  </body>
+</html>

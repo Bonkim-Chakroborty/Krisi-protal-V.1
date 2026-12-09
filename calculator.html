@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ক্যালকুলেটর ও কৃষি টুলস — কৃষি ফান্ড (KRISHI FUND)</title>
+    <meta
+      name="description"
+      content="বিনিয়োগ রিটার্ন ক্যালকুলেটর, AEZ অঞ্চলভিত্তিক ফসল পরামর্শ এবং BARC FRG-2024 সার সুপারিশসহ ৭টি কৃষি টুলস।"
+    />
+    <meta name="theme-color" content="#065F46" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a href="#top" class="kf-skip-link">মূল বিষয়বস্তুতে যান</a>
+
+    <div id="app-navbar"></div>
+
+    <main id="top" class="kf-main">
+      <!-- Investment Return Calculator -->
+      <section id="calculator" class="kf-section kf-section--subtle kf-page-hero">
+        <div class="kf-container">
+          <div class="kf-section__header-row kf-marketplace-header">
+            <div class="kf-section__header kf-section__header--flush">
+              <p class="kf-card__eyebrow">আনুমানিক রিটার্ন হিসাব</p>
+              <h1 class="kf-section__title">বিনিয়োগ রিটার্ন ক্যালকুলেটর</h1>
+              <p class="kf-section__subtitle">
+                বিনিয়োগের পরিমাণ, প্রকল্পের মেয়াদ ও উদাহরণ পরিকল্পনা নির্বাচন করে মৌসুম শেষে
+                সম্ভাব্য আনুমানিক মুনাফা ও মোট প্রাপ্তির হিসাব দেখুন।
+              </p>
+            </div>
+            <button type="button" id="calc-reset-btn" class="kf-btn kf-btn--outline kf-btn--sm">
+              হিসাব রিসেট করুন
+            </button>
+          </div>
+
+          <div class="kf-calculator-grid">
+            <div class="kf-card kf-calculator-controls">
+              <div class="kf-calc-block">
+                <div class="kf-calc-label-row">
+                  <label for="calc-amount-input" class="kf-form__label">
+                    বিনিয়োগের পরিমাণ (বাংলাদেশি টাকা)
+                  </label>
+                  <span class="kf-calc-bounds">সীমা: ৳ ৫,০০০ – ৳ ৫০,০০,০০০</span>
+                </div>
+
+                <div class="kf-calc-input-wrap">
+                  <span class="kf-calc-input-prefix" aria-hidden="true">৳</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="calc-amount-input"
+                    class="kf-input kf-calc-amount-input"
+                    value="50000"
+                    placeholder="যেমন: 50000 বা ৫০০০০"
+                    aria-describedby="calc-amount-help calc-error"
+                  />
+                </div>
+
+                <div class="kf-calc-slider-wrap">
+                  <label for="calc-amount-range" class="kf-sr-only">বিনিয়োগের পরিমাণ স্লাইডার</label>
+                  <input type="range" id="calc-amount-range" class="kf-calc-range" min="5000" max="500000" step="5000" value="50000" />
+                  <div class="kf-calc-range-scale" aria-hidden="true">
+                    <span>৳ ৫,০০০</span>
+                    <span>৳ ২,৫০,০০০</span>
+                    <span>৳ ৫,০০,০০০+</span>
+                  </div>
+                </div>
+
+                <div id="calc-presets" class="kf-calc-presets" role="group" aria-label="দ্রুত বিনিয়োগের পরিমাণ নির্বাচন"></div>
+                <p id="calc-amount-help" class="kf-calc-help">
+                  ইংরেজি বা বাংলা যেকোনো সংখ্যায় পরিমাণ লিখুন অথবা দ্রুত বাটন থেকে নির্বাচন করুন।
+                </p>
+                <p id="calc-error" class="kf-form__error" role="alert" hidden></p>
+              </div>
+
+              <div class="kf-calc-block">
+                <span class="kf-form__label">প্রকল্পের মেয়াদ নির্বাচন করুন</span>
+                <div id="calc-duration-group" class="kf-segmented kf-calc-durations" role="group" aria-label="বিনিয়োগ মেয়াদ নির্বাচন"></div>
+              </div>
+
+              <div class="kf-calc-block">
+                <div class="kf-calc-label-row">
+                  <span class="kf-form__label">উদাহরণ বিনিয়োগ পরিকল্পনা</span>
+                  <span class="kf-calc-bounds">ঐতিহাসিক গড় ভিত্তিক অনুমান</span>
+                </div>
+                <div id="calc-plans-grid" class="kf-calc-plans-grid" role="group" aria-label="উদাহরণ বিনিয়োগ পরিকল্পনা নির্বাচন"></div>
+              </div>
+            </div>
+
+            <div class="kf-calculator-results" aria-live="polite">
+              <div class="kf-calc-result-hero">
+                <p class="kf-card__eyebrow kf-card__eyebrow--light">
+                  আনুমানিক মোট প্রাপ্তি (মূলধন + সম্ভাব্য মুনাফা)
+                </p>
+                <p id="calc-total-amount" class="kf-calc-total-amount">৳ ৫৪,০০০</p>
+                <p id="calc-total-range" class="kf-calc-total-range">সম্ভাব্য সীমা: ৳ ৫৩,৫০০ – ৳ ৫৪,৫০০</p>
+              </div>
+
+              <div class="kf-calc-metrics-pair">
+                <div class="kf-calc-metric-box kf-calc-metric-box--accent">
+                  <span class="kf-calc-metric-box__label">পৃথক আনুমানিক মুনাফা</span>
+                  <strong id="calc-estimated-profit" class="kf-calc-metric-box__value">+ ৳ ৪,০০০</strong>
+                  <span id="calc-profit-range" class="kf-calc-metric-box__sub">মুনাফার পরিসর: ৳ ৩,৫০০ – ৳ ৪,৫০০</span>
+                </div>
+                <div class="kf-calc-metric-box">
+                  <span class="kf-calc-metric-box__label">বিনিয়োগকৃত মূলধন</span>
+                  <strong id="calc-principal-amount" class="kf-calc-metric-box__value">৳ ৫০,০০০</strong>
+                  <span id="calc-profit-rate" class="kf-calc-metric-box__sub">আনুমানিক ৮% (বার্ষিক ১৬% ভিত্তিক)</span>
+                </div>
+              </div>
+
+              <div class="kf-calc-breakdown">
+                <div class="kf-calc-breakdown__header">
+                  <span id="calc-plan-summary">বোরো ধান ও শস্য পরিকল্পনা</span>
+                  <span id="calc-duration-summary">৬ মাস</span>
+                </div>
+                <div class="kf-calc-breakdown__bar" aria-hidden="true">
+                  <div id="calc-bar-principal" class="kf-calc-bar__principal" style="width: 92.6%"></div>
+                  <div id="calc-bar-profit" class="kf-calc-bar__profit" style="width: 7.4%"></div>
+                </div>
+                <div class="kf-calc-breakdown__legend">
+                  <span class="kf-calc-legend-item">
+                    <span class="kf-calc-swatch kf-calc-swatch--principal" aria-hidden="true"></span>
+                    মূলধন অংশ
+                  </span>
+                  <span class="kf-calc-legend-item">
+                    <span class="kf-calc-swatch kf-calc-swatch--profit" aria-hidden="true"></span>
+                    আনুমানিক মুনাফা অংশ
+                  </span>
+                </div>
+              </div>
+
+              <div class="kf-calc-assumptions">
+                <h2 class="kf-calc-assumptions__title">হিসাবের অনুমান ও পদ্ধতি</h2>
+                <p id="calc-plan-assumption" class="kf-calc-assumptions__lead"></p>
+                <ul id="calc-assumptions-list" class="kf-calc-assumptions__list"></ul>
+              </div>
+
+              <div class="kf-calc-disclaimer">
+                <strong class="kf-calc-disclaimer__title">গুরুত্বপূর্ণ সতর্কীকরণ:</strong>
+                <p class="kf-calc-disclaimer__text">
+                  এই ক্যালকুলেটরে প্রদর্শিত সকল মুনাফা ও মোট প্রাপ্তির হিসাব সম্পূর্ণ
+                  <strong>উদাহরণমূলক ও আনুমানিক</strong>। এটি কোনো নিশ্চিত বা স্থির মুনাফার
+                  প্রতিশ্রুতি নয়; ফসলের ফলন, আবহাওয়া ও বাজারদরের ওপর প্রকৃত রিটার্ন নির্ভর করে।
+                </p>
+              </div>
+
+              <div class="kf-calc-result-actions">
+                <button type="button" id="calc-apply-btn" class="kf-btn kf-btn--secondary kf-btn--full">
+                  এই পরিকল্পনা অনুযায়ী আবেদন করুন
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Location-Based Advisory & 7 Agricultural Tools -->
+      <section id="advisory-tools" class="kf-section">
+        <div class="kf-container">
+          <div class="kf-section__header">
+            <p class="kf-card__eyebrow">অঞ্চলভিত্তিক পরামর্শ ও গণনাকারী টুলস</p>
+            <h2 class="kf-section__title">অঞ্চলভিত্তিক কৃষি পরামর্শ ও ৭টি ব্যবহারিক টুলস</h2>
+            <p class="kf-section__subtitle">
+              জেলা ও উপজেলা নির্বাচন করে কৃষি পরিবেশ অঞ্চল (AEZ) ভিত্তিক উপযুক্ত ফসল দেখুন এবং
+              BARC FRG-2024 সুরক্ষিত সার সুপারিশসহ ৭টি কৃষি গণনাকারী টুল ব্যবহার করুন।
+            </p>
+          </div>
+
+          <div id="location-advisory" class="kf-card kf-advisory-panel">
+            <div class="kf-advisory-panel__controls">
+              <div class="kf-form__group">
+                <label for="advisory-district" class="kf-form__label">জেলা নির্বাচন করুন</label>
+                <select id="advisory-district" class="kf-input"></select>
+              </div>
+              <div class="kf-form__group">
+                <label for="advisory-upazila" class="kf-form__label">উপজেলা নির্বাচন করুন</label>
+                <select id="advisory-upazila" class="kf-input"></select>
+              </div>
+              <div class="kf-advisory-meta-box">
+                <div class="kf-project-card__meta-row">
+                  <span class="kf-card__eyebrow">কৃষি পরিবেশ অঞ্চল (AEZ)</span>
+                  <span id="advisory-provenance" class="kf-provenance-label"></span>
+                </div>
+                <p id="advisory-aez" class="kf-advisory-meta-box__aez"></p>
+                <p id="advisory-soil" class="kf-card__text"></p>
+              </div>
+            </div>
+
+            <p id="advisory-notes" class="kf-advisory-panel__notes"></p>
+            <div id="advisory-crops-list" class="kf-grid kf-grid--3 kf-advisory-crops"></div>
+            <p id="advisory-sources-line" class="kf-tip-card__date"></p>
+          </div>
+
+          <div class="kf-card kf-tools-workbench">
+            <div class="kf-tools-workbench__head">
+              <div>
+                <p class="kf-card__eyebrow">BARC FRG-2024 ও খামার গণনাকারী</p>
+                <h3 class="kf-chart-card__title">কৃষি টুলস ওয়ার্কবেঞ্চ (৭টি টুলস)</h3>
+              </div>
+              <div id="tools-tabs" class="kf-segmented" role="group" aria-label="কৃষি টুলস নির্বাচন">
+                <button type="button" class="kf-segmented__btn is-active" data-tool-tab="fertilizer" aria-pressed="true">১. সার সুপারিশ (FRG-2024)</button>
+                <button type="button" class="kf-segmented__btn" data-tool-tab="seed" aria-pressed="false">২. বীজের হার</button>
+                <button type="button" class="kf-segmented__btn" data-tool-tab="land" aria-pressed="false">৩. জমি রূপান্তর</button>
+                <button type="button" class="kf-segmented__btn" data-tool-tab="irrigation" aria-pressed="false">৪. সেচ নির্দেশিকা</button>
+                <button type="button" class="kf-segmented__btn" data-tool-tab="duration" aria-pressed="false">৫. ফসলের মেয়াদ</button>
+                <button type="button" class="kf-segmented__btn" data-tool-tab="cost" aria-pressed="false">৬. খরচ হিসাব</button>
+                <button type="button" class="kf-segmented__btn" data-tool-tab="yield" aria-pressed="false">৭. সম্ভাব্য ফলন</button>
+              </div>
+            </div>
+
+            <!-- Tool 1: Fertilizer -->
+            <div class="kf-tool-panel" data-tool-panel="fertilizer">
+              <div class="kf-tool-split">
+                <form id="fert-form" class="kf-form kf-tool-form" novalidate>
+                  <div class="kf-tool-preset-banner">
+                    <span>যাচাইকৃত অফলাইন নমুনা: বগুড়া + ব্রি ধান৮৯, ময়মনসিংহ + ব্রি ধান৮৯, রংপুর + বারি আলু-২৫, দিনাজপুর + বারি গম ৩৩</span>
+                    <button type="button" id="fert-preset-btn" class="kf-btn kf-btn--outline kf-btn--sm">যাচাইকৃত নমুনা বসান</button>
+                  </div>
+                  <div class="kf-tool-grid-2">
+                    <div class="kf-form__group"><label for="fert-district" class="kf-form__label">জেলা</label><select id="fert-district" class="kf-input"></select></div>
+                    <div class="kf-form__group"><label for="fert-upazila" class="kf-form__label">উপজেলা</label><select id="fert-upazila" class="kf-input"></select></div>
+                    <div class="kf-form__group"><label for="fert-crop" class="kf-form__label">ফসল</label><select id="fert-crop" class="kf-input"></select></div>
+                    <div class="kf-form__group"><label for="fert-variety" class="kf-form__label">জাত</label><select id="fert-variety" class="kf-input"></select></div>
+                    <div class="kf-form__group"><label for="fert-land-type" class="kf-form__label">জমির ধরন</label><select id="fert-land-type" class="kf-input"></select></div>
+                    <div class="kf-form__group">
+                      <label for="fert-area-value" class="kf-form__label">জমির পরিমাণ ও একক</label>
+                      <div class="kf-tool-inline-pair">
+                        <input type="text" id="fert-area-value" class="kf-input" value="1" inputmode="decimal" />
+                        <select id="fert-area-unit" class="kf-input">
+                          <option value="bigha">বিঘা</option>
+                          <option value="decimal">শতাংশ</option>
+                          <option value="acre">একর</option>
+                          <option value="hectare">হেক্টর</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="kf-form__group"><label for="fert-ph" class="kf-form__label">মাটির pH (ঐচ্ছিক)</label><input type="text" id="fert-ph" class="kf-input" placeholder="যেমন: 6.2" inputmode="decimal" /></div>
+                    <div class="kf-form__group"><label for="fert-om" class="kf-form__label">জৈব পদার্থ % (ঐচ্ছিক)</label><input type="text" id="fert-om" class="kf-input" placeholder="যেমন: 1.8" inputmode="decimal" /></div>
+                  </div>
+                  <button type="submit" class="kf-btn kf-btn--primary">সার সুপারিশ হিসাব করুন</button>
+                </form>
+                <div id="fert-result" class="kf-tool-result-col" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <!-- Tool 2: Seed Rate -->
+            <div class="kf-tool-panel" data-tool-panel="seed" hidden>
+              <div class="kf-tool-split">
+                <div class="kf-form kf-tool-form">
+                  <div class="kf-form__group"><label for="seed-crop" class="kf-form__label">ফসল নির্বাচন করুন</label><select id="seed-crop" class="kf-input"></select></div>
+                  <div class="kf-form__group">
+                    <label for="seed-area" class="kf-form__label">জমির পরিমাণ ও একক</label>
+                    <div class="kf-tool-inline-pair">
+                      <input type="text" id="seed-area" class="kf-input" value="1" inputmode="decimal" />
+                      <select id="seed-unit" class="kf-input">
+                        <option value="bigha">বিঘা</option><option value="decimal">শতাংশ</option><option value="acre">একর</option><option value="hectare">হেক্টর</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="button" id="seed-calc-btn" class="kf-btn kf-btn--primary">বীজের পরিমাণ হিসাব করুন</button>
+                </div>
+                <div id="seed-result" class="kf-tool-result-col" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <!-- Tool 3: Land Converter -->
+            <div class="kf-tool-panel" data-tool-panel="land" hidden>
+              <div class="kf-tool-split">
+                <div class="kf-form kf-tool-form">
+                  <div class="kf-form__group">
+                    <label for="land-value" class="kf-form__label">জমির পরিমাপ ও একক</label>
+                    <div class="kf-tool-inline-pair">
+                      <input type="text" id="land-value" class="kf-input" value="1" inputmode="decimal" />
+                      <select id="land-unit" class="kf-input">
+                        <option value="bigha">বিঘা (৩৩ শতাংশ)</option><option value="decimal">শতাংশ</option><option value="katha">কাঠা</option><option value="acre">একর</option><option value="hectare">হেক্টর</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="button" id="land-convert-btn" class="kf-btn kf-btn--primary">পরিমাপ রূপান্তর করুন</button>
+                </div>
+                <div id="land-result" class="kf-tool-result-col" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <!-- Tool 4: Irrigation Guide -->
+            <div class="kf-tool-panel" data-tool-panel="irrigation" hidden>
+              <div class="kf-tool-split">
+                <div class="kf-form kf-tool-form">
+                  <div class="kf-form__group"><label for="irrigation-crop" class="kf-form__label">সেচ নির্দেশিকার জন্য ফসল বেছে নিন</label><select id="irrigation-crop" class="kf-input"></select></div>
+                </div>
+                <div id="irrigation-result" class="kf-tool-result-col" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <!-- Tool 5: Crop Duration -->
+            <div class="kf-tool-panel" data-tool-panel="duration" hidden>
+              <div class="kf-tool-split">
+                <div class="kf-form kf-tool-form">
+                  <div class="kf-form__group"><label for="duration-crop" class="kf-form__label">ফসল ও জাত</label><select id="duration-crop" class="kf-input"></select></div>
+                  <div class="kf-form__group"><label for="duration-date" class="kf-form__label">বপন / রোপণের তারিখ</label><input type="date" id="duration-date" class="kf-input" value="2026-11-15" /></div>
+                  <button type="button" id="duration-calc-btn" class="kf-btn kf-btn--primary">সম্ভাব্য সংগ্রহ তারিখ দেখুন</button>
+                </div>
+                <div id="duration-result" class="kf-tool-result-col" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <!-- Tool 6: Farming Cost -->
+            <div class="kf-tool-panel" data-tool-panel="cost" hidden>
+              <div class="kf-tool-split">
+                <div class="kf-form kf-tool-form">
+                  <div class="kf-tool-grid-2">
+                    <div class="kf-form__group"><label for="cost-area" class="kf-form__label">জমির পরিমাণ (বিঘা)</label><input type="text" id="cost-area" class="kf-input" value="2" inputmode="decimal" /></div>
+                    <div class="kf-form__group"><label for="cost-prep" class="kf-form__label">জমি চাষ (৳/বিঘা)</label><input type="text" id="cost-prep" class="kf-input" value="2200" inputmode="numeric" /></div>
+                    <div class="kf-form__group"><label for="cost-seed" class="kf-form__label">বীজ/চারা (৳/বিঘা)</label><input type="text" id="cost-seed" class="kf-input" value="1800" inputmode="numeric" /></div>
+                    <div class="kf-form__group"><label for="cost-fert" class="kf-form__label">সার ও বালাইনাশক (৳/বিঘা)</label><input type="text" id="cost-fert" class="kf-input" value="3500" inputmode="numeric" /></div>
+                    <div class="kf-form__group"><label for="cost-irrig" class="kf-form__label">সেচ খরচ (৳/বিঘা)</label><input type="text" id="cost-irrig" class="kf-input" value="2800" inputmode="numeric" /></div>
+                    <div class="kf-form__group"><label for="cost-labor" class="kf-form__label">শ্রমিক ও কাটা-মাড়াই (৳/বিঘা)</label><input type="text" id="cost-labor" class="kf-input" value="6200" inputmode="numeric" /></div>
+                  </div>
+                  <button type="button" id="cost-calc-btn" class="kf-btn kf-btn--primary">মোট চাষাবাদ খরচ হিসাব করুন</button>
+                </div>
+                <div id="cost-result" class="kf-tool-result-col" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <!-- Tool 7: Yield Estimator -->
+            <div class="kf-tool-panel" data-tool-panel="yield" hidden>
+              <div class="kf-tool-split">
+                <div class="kf-form kf-tool-form">
+                  <div class="kf-form__group"><label for="yield-crop" class="kf-form__label">ফসল নির্বাচন করুন</label><select id="yield-crop" class="kf-input"></select></div>
+                  <div class="kf-form__group">
+                    <label for="yield-area" class="kf-form__label">জমির পরিমাণ ও একক</label>
+                    <div class="kf-tool-inline-pair">
+                      <input type="text" id="yield-area" class="kf-input" value="1" inputmode="decimal" />
+                      <select id="yield-unit" class="kf-input">
+                        <option value="bigha">বিঘা</option><option value="decimal">শতাংশ</option><option value="acre">একর</option><option value="hectare">হেক্টর</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="button" id="yield-calc-btn" class="kf-btn kf-btn--primary">উদাহরণমূলক ফলন অনুমান করুন</button>
+                </div>
+                <div id="yield-result" class="kf-tool-result-col" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <!-- Early Access Modal for Calculator Application -->
+    <div id="early-access-modal" class="kf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="early-access-title" hidden>
+      <div class="kf-modal">
+        <div class="kf-modal__header">
+          <div>
+            <p class="kf-card__eyebrow">বিনিয়োগ ও নিবন্ধন</p>
+            <h2 id="early-access-title" class="kf-modal__title">কৃষি ফান্ড বিনিয়োগ ও নিবন্ধন</h2>
+          </div>
+          <button type="button" class="kf-btn kf-btn--ghost kf-btn--icon" data-close-modal aria-label="মোডাল বন্ধ করুন">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="ea-project-context" class="kf-project-context" hidden>
+          <p id="ea-project-name" class="kf-project-context__title"></p>
+          <p id="ea-project-meta" class="kf-project-context__meta"></p>
+        </div>
+        <form id="early-access-form" class="kf-form" novalidate>
+          <div class="kf-form__group">
+            <label for="ea-name" class="kf-form__label">আপনার পূর্ণ নাম</label>
+            <input type="text" id="ea-name" name="fullName" class="kf-input" placeholder="যেমন: মো. রাশেদুল ইসলাম" autocomplete="name" aria-describedby="ea-name-error" required />
+            <p id="ea-name-error" class="kf-field-error" hidden></p>
+          </div>
+          <div class="kf-form__group">
+            <label for="ea-phone" class="kf-form__label">মোবাইল নম্বর (বাংলাদেশ)</label>
+            <input type="tel" id="ea-phone" name="phone" class="kf-input" placeholder="01712345678 বা ০১৭১২৩৪৫৬৭৮" autocomplete="tel" aria-describedby="ea-phone-error" required />
+            <p id="ea-phone-error" class="kf-field-error" hidden></p>
+          </div>
+          <div id="ea-amount-group" class="kf-form__group" hidden>
+            <label for="ea-amount" class="kf-form__label">সম্ভাব্য বিনিয়োগের পরিমাণ (টাকা)</label>
+            <input type="text" inputmode="numeric" id="ea-amount" name="amount" class="kf-input" placeholder="যেমন: 10000 বা ১০০০০" aria-describedby="ea-amount-error" />
+            <p id="ea-amount-error" class="kf-field-error" hidden></p>
+          </div>
+          <div class="kf-form__group">
+            <label for="ea-role" class="kf-form__label">আপনার ভূমিকা</label>
+            <select id="ea-role" name="role" class="kf-input" aria-describedby="ea-role-error">
+              <option value="investor">বিনিয়োগকারী</option>
+              <option value="farmer">কৃষক / উদ্যোক্তা</option>
+              <option value="partner">কৃষি সরবরাহকারী</option>
+            </select>
+            <p id="ea-role-error" class="kf-field-error" hidden></p>
+          </div>
+          <p id="ea-error" class="kf-form__error" role="alert" hidden></p>
+          <div class="kf-form__actions">
+            <button type="button" class="kf-btn kf-btn--outline" data-close-modal>বাতিল করুন</button>
+            <button type="submit" id="ea-submit-btn" class="kf-btn kf-btn--primary">আবেদন নিশ্চিত করুন</button>
+          </div>
+        </form>
+        <div id="early-access-success" class="kf-success-box" hidden>
+          <h3 class="kf-success-box__title">আবেদন সম্পন্ন হয়েছে</h3>
+          <p id="early-access-summary" class="kf-success-box__text"></p>
+          <div class="kf-form__actions">
+            <button type="button" id="ea-reset-btn" class="kf-btn kf-btn--outline kf-btn--sm">তথ্য পরিবর্তন করুন</button>
+            <button type="button" class="kf-btn kf-btn--primary kf-btn--sm" data-close-modal>সম্পন্ন</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="back-to-top-btn"
+      class="kf-back-to-top"
+      aria-label="পৃষ্ঠার উপরে ফিরে যান"
+      title="উপরে ফিরে যান"
+      hidden
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <div id="toast-region" class="kf-toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/pages/calculator.js"></script>
+  </body>
+</html>

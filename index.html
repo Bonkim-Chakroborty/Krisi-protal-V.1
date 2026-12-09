@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KRISHI FUND — কৃষি ফান্ড | কৃষি আবহাওয়া ও বিনিয়োগ ড্যাশবোর্ড</title>
+    <meta
+      name="description"
+      content="বাংলাদেশের ৬৪ জেলার জন্য Open-Meteo ভিত্তিক প্রকৃত আবহাওয়া সারসংক্ষেপ, কৃষি সতর্কতা এবং স্বচ্ছ কৃষি বিনিয়োগ প্ল্যাটফর্ম।"
+    />
+    <meta property="og:title" content="KRISHI FUND — কৃষি ফান্ড" />
+    <meta
+      property="og:description"
+      content="বাংলাদেশের কৃষকদের জন্য স্বচ্ছ কৃষি বিনিয়োগ, রিয়েল-টাইম আবহাওয়া ও কৃষি পরামর্শ ড্যাশবোর্ড।"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#065F46" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a href="#top" class="kf-skip-link">মূল বিষয়বস্তুতে যান</a>
+
+    <div id="app-navbar"></div>
+
+    <main id="top" class="kf-main">
+      <!-- Compact Hero Banner -->
+      <section class="kf-section kf-hero kf-hero--compact">
+        <div class="kf-container kf-hero__grid">
+          <div class="kf-hero__content">
+            <p class="kf-kicker">
+              <span>KRISHI FUND</span>
+              <span class="kf-kicker__sep" aria-hidden="true">·</span>
+              <span>বাংলাদেশ ৬৪ জেলা</span>
+              <span class="kf-kicker__sep kf-kicker__sep--secondary" aria-hidden="true">·</span>
+              <span>Open-Meteo পূর্বাভাস</span>
+            </p>
+            <h1 class="kf-hero__title">
+              বাংলাদেশের কৃষকের জন্য আবহাওয়া, সতর্কতা ও কৃষি বিনিয়োগ ড্যাশবোর্ড
+            </h1>
+            <p class="kf-hero__lead">
+              আপনার বিভাগ, জেলা ও উপজেলা বেছে নিন—তাৎক্ষণিক প্রকৃত আবহাওয়ার সারসংক্ষেপ এবং
+              সক্রিয় কৃষি সতর্কতা দেখে সংশ্লিষ্ট বিস্তারিত পৃষ্ঠায় যান।
+            </p>
+            <div class="kf-hero__actions">
+              <a href="weather.html" class="kf-btn kf-btn--primary kf-btn--lg">
+                ৭ দিনের আবহাওয়া দেখুন
+              </a>
+              <a href="market.html" class="kf-btn kf-btn--outline kf-btn--lg">
+                মার্কেটপ্লেস প্রজেক্টসমূহ
+              </a>
+            </div>
+          </div>
+
+          <div class="kf-hero__media">
+            <figure class="kf-media-frame kf-hero-figure">
+              <img
+                src="./src/assets/images/hero_bangladesh_paddy_1796228705415.jpg"
+                alt="বাংলাদেশের সবুজ ধানক্ষেত ও কৃষকদের মাঠ পর্যবেক্ষণ"
+                class="kf-media-frame__img"
+                width="1376"
+                height="768"
+                decoding="async"
+                fetchpriority="high"
+                referrerpolicy="no-referrer"
+              />
+              <figcaption class="kf-hero-figure__caption">
+                সারা দেশের ৬৪ জেলায় অঞ্চলভিত্তিক আবহাওয়া ও কৃষি বিনিয়োগ সমন্বয়
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shared Division -> District -> Upazila Selector + Lightweight Weather & Alerts Summary -->
+      <section class="kf-section kf-section--subtle" aria-label="অবস্থান নির্বাচন ও সারসংক্ষেপ">
+        <div class="kf-container">
+          <div class="kf-section__header">
+            <p class="kf-card__eyebrow">অঞ্চলভিত্তিক তাৎক্ষণিক সারসংক্ষেপ</p>
+            <h2 class="kf-section__title">আপনার উপজেলা নির্বাচন করুন</h2>
+            <p class="kf-section__subtitle">
+              নির্বাচিত অবস্থান ব্রাউজারে সংরক্ষিত থাকে এবং আবহাওয়া ও সতর্কতা—সকল পৃষ্ঠায় একই
+              সাথে কাজ করে।
+            </p>
+          </div>
+
+          <div class="kf-card kf-weather-controls-card" style="margin-bottom: 1.5rem;">
+            <div id="location-picker"></div>
+          </div>
+
+          <div class="kf-dash-grid">
+            <!-- Current Weather Snippet Card -->
+            <article id="dash-weather-summary" class="kf-card kf-dash-card" aria-live="polite">
+              <p class="kf-card__text">বর্তমান আবহাওয়া সারসংক্ষেপ লোড হচ্ছে...</p>
+            </article>
+
+            <!-- Active Alert Count Summary Card -->
+            <article id="dash-alert-summary" class="kf-card kf-dash-card" aria-live="polite">
+              <p class="kf-card__text">কৃষি সতর্কতা অবস্থা যাচাই করা হচ্ছে...</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Links to All 7 MPA Destination Pages -->
+      <section class="kf-section" aria-label="দ্রুত নেভিগেশন কার্ডসমূহ">
+        <div class="kf-container">
+          <div class="kf-section__header">
+            <p class="kf-card__eyebrow">প্ল্যাটফর্ম মডিউলসমূহ</p>
+            <h2 class="kf-section__title">প্রয়োজনীয় বিভাগ বেছে নিন</h2>
+            <p class="kf-section__subtitle">
+              হালকা ড্যাশবোর্ড থেকে আপনার কাঙ্ক্ষিত পূর্ণাঙ্গ পৃষ্ঠায় দ্রুত প্রবেশ করুন।
+            </p>
+          </div>
+
+          <div class="kf-grid kf-grid--3 kf-quick-links-grid">
+            <a href="weather.html" class="kf-card kf-quick-link-card">
+              <p class="kf-card__eyebrow">Open-Meteo</p>
+              <h3 class="kf-card__title">৭ দিনের আবহাওয়া ও চার্ট</h3>
+              <p class="kf-card__text">
+                ২৪ ঘণ্টার তাপমাত্রা ও বৃষ্টির গ্রাফ, ঘণ্টাভিত্তিক বিবরণ, মাটির আর্দ্রতা ও শহর
+                অনুসন্ধান।
+              </p>
+              <span class="kf-quick-link-card__cta">আবহাওয়া পৃষ্ঠা খুলুন →</span>
+            </a>
+
+            <a href="alerts.html" class="kf-card kf-quick-link-card">
+              <p class="kf-card__eyebrow">Threshold Rules</p>
+              <h3 class="kf-card__title">কৃষি সতর্কতা ও স্প্রে নির্দেশিকা</h3>
+              <p class="kf-card__text">
+                ভারী বৃষ্টি, তাপপ্রবাহ, শৈত্যপ্রবাহ, দমকা বাতাস ও ছত্রাক রোগ ঝুঁকির তীব্রতা-ভিত্তিক
+                সতর্কতা।
+              </p>
+              <span class="kf-quick-link-card__cta">সতর্কতা পৃষ্ঠা খুলুন →</span>
+            </a>
+
+            <a href="market.html" class="kf-card kf-quick-link-card">
+              <p class="kf-card__eyebrow">১২ বিভাগ · ১৫ প্রকল্প</p>
+              <h3 class="kf-card__title">কৃষি মার্কেটপ্লেস ও ট্র্যাকিং</h3>
+              <p class="kf-card__text">
+                যাচাইকৃত ফসল ও খামার প্রকল্পে বিনিয়োগের সুযোগ, খামার পর্যবেক্ষণ ও অ্যানালিটিক্স।
+              </p>
+              <span class="kf-quick-link-card__cta">মার্কেটপ্লেস দেখুন →</span>
+            </a>
+
+            <a href="calculator.html" class="kf-card kf-quick-link-card">
+              <p class="kf-card__eyebrow">BARC FRG-2024</p>
+              <h3 class="kf-card__title">বিনিয়োগ ক্যালকুলেটর ও ৭টি টুল</h3>
+              <p class="kf-card__text">
+                রিটার্ন ক্যালকুলেটর, AEZ পরামর্শ, সার সুপারিশ, বীজ হার, জমি রূপান্তর, সেচ ও ফলন
+                হিসাব।
+              </p>
+              <span class="kf-quick-link-card__cta">টুলস ব্যবহার করুন →</span>
+            </a>
+
+            <a href="knowledge.html" class="kf-card kf-quick-link-card">
+              <p class="kf-card__eyebrow">DAE & BARC গাইড</p>
+              <h3 class="kf-card__title">কৃষি জ্ঞানভাণ্ডার (৩১টি গাইড)</h3>
+              <p class="kf-card__text">
+                ফসল চাষাবাদ পদ্ধতি, সমন্বিত বালাই দমন (IPM), মৌসুমি টিপস ও সরকারি তথ্যসূত্র।
+              </p>
+              <span class="kf-quick-link-card__cta">জ্ঞানভাণ্ডার পড়ুন →</span>
+            </a>
+
+            <a href="profile.html" class="kf-card kf-quick-link-card">
+              <p class="kf-card__eyebrow">সেটিংস ও অ্যাকাউন্ট</p>
+              <h3 class="kf-card__title">প্রোফাইল, ভাষা ও বিজ্ঞপ্তি</h3>
+              <p class="kf-card__text">
+                সংরক্ষিত উপজেলা পরিবর্তন, বাংলা/ইংরেজি ভাষা, ডার্ক মোড এবং ব্রাউজার সতর্কতা
+                বিজ্ঞপ্তি।
+              </p>
+              <span class="kf-quick-link-card__cta">প্রোফাইল খুলুন →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <button
+      type="button"
+      id="back-to-top-btn"
+      class="kf-back-to-top"
+      aria-label="পৃষ্ঠার উপরে ফিরে যান"
+      title="উপরে ফিরে যান"
+      hidden
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <div id="toast-region" class="kf-toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/pages/home.js"></script>
+  </body>
+</html>
